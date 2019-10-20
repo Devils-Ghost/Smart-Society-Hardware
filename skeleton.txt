@@ -19,10 +19,10 @@ void street_lights()
 	int street_movement=adcRead(pir_lights);
 
 	if(ldr<500){PORTB |= (1<<PINB7);}
-	else{PORTB |= !(1<<PINB7);} //check youtube vid
+	else{PORTB &= !(1<<PINB7);} 
 
 	if(street_movement){PORTB |= (1<<PINB6);}
-	else{PORTB |= !(1<<PINB6);}
+	else{PORTB &= !(1<<PINB6);}
 }
 void firecheck()
 {
@@ -32,7 +32,7 @@ void firecheck()
 		PORTB |= (1<<PINB5);	//supression system on
 		//IOT module
 	}
-	else{PORTB |= !(1<<PINB5);}		
+	else{PORTB &= !(1<<PINB5);}		
 }
 void water_level_check()
 {
@@ -42,11 +42,11 @@ void water_level_check()
 		PORTB |= (1<<PINB4);	//pump on
 		//IOT module
 	}
-	else{PORTB |= !(1<<PINB4);}
+	else{PORTB &= !(1<<PINB4);}
 }
 void unauthorized_entry()
 {
-	if(enable)
+	if(enable)	//to be enabled by user
 	{
 		int entry=adcRead(proxy_pin);
 		if(entry)
@@ -54,7 +54,7 @@ void unauthorized_entry()
 			PORTB |= (1<<PINB3);	//alarm on
 			//IOT module
 		}
-		else{PORTB |= !(1<<PINB3);}
+		else{PORTB &= !(1<<PINB3);}
 	}
 }
 void garbage_check()
