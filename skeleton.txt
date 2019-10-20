@@ -16,7 +16,7 @@ int moisture_level_in=6;
 void street_lights()
 {
 	int ldr=adcRead(ldr_pin);
-	int street_movement=adcRead(pir_lights);
+	int street_movement=adcRead(pir_lights); //returns 0 for no movement and 1 for movement, check if adc read works else use port c
 
 	if(ldr<500){PORTB |= (1<<PINB7);}
 	else{PORTB &= !(1<<PINB7);} 
