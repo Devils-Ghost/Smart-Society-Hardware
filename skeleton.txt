@@ -8,7 +8,7 @@ int ldr_pin=0;
 int pir_lights=1;
 int temp_in=2;
 int water_level_in=3;
-int pir_entry=4;
+int proxy_in=4;
 int garbage_level_in=5;
 int moisture_level_in=6;
 
@@ -48,7 +48,7 @@ void unauthorized_entry()
 {
 	if(enable)
 	{
-		int entry=adcRead(pir_entry);
+		int entry=adcRead(proxy_pin);
 		if(entry)
 		{
 			PORTB |= (1<<PINB3);	//alarm on
