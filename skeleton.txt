@@ -8,7 +8,7 @@ int ldr_pin=0;
 int pir_lights=1;
 int temp_in=2;
 int water_level_in=3;
-int proxy_in=4;
+int proxy_ent_in=4;
 int garbage_level_in=5;
 int moisture_level_in=6;
 
@@ -29,7 +29,7 @@ void firecheck()
 	int temp=adcRead(temp_in);
 	if(temp>50)
 	{
-		PORTB |= (1<<PINB5);	//supression system on
+		PORTB |= (1<<PINB5);	//supression system on        //use buzzer
 		//IOT module
 	}
 	else{PORTB &= !(1<<PINB5);}		
@@ -62,7 +62,11 @@ void garbage_check()
 	int garbage_level=adcRead(garbage_level_in);
 	if(garbage_level)
 	{
-		//IOT module
+		_delay_ms(15000);
+		if(garbage_level)
+		{
+			//IOT module
+		}
 	}
 }
 void moisture_check()
@@ -88,7 +92,7 @@ int main(void)
 
 	while (1) 
     	{	
-		fire_check();
+		/*fire_check();
 		water_level_check();
 		unauthorized_entry();			
 		garbage_check();  

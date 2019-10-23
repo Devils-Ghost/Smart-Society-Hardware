@@ -1,4 +1,6 @@
-1] what type of proximity sensor to use(ultrosonic or IR)
+
 2] might change whole skeleton for ISR coz iterrupt pins available only on port B(need to confirm)
-3] this might lead to purchasing of external interrupts.
+3] this might lead to purchasing of external interrupts\.
 4] all if condition values(temperature,light values,etc) are hypothetical, will be changed during coding.
+5] level sensor: https://www.youtube.com/watch?v=7JJWSqo1Wv0
+6] moisture sensor: http://www.circuitstoday.com/arduino-soil-moisture-sensor
