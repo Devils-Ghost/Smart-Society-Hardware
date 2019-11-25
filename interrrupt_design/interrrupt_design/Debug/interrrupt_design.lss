@@ -3,55 +3,55 @@ interrrupt_design.elf:     file format elf32-avr
 
 Sections:
 Idx Name          Size      VMA       LMA       File off  Algn
-  0 .text         000000bc  00000000  00000000  00000054  2**1
+  0 .text         00000136  00000000  00000000  00000074  2**1
                   CONTENTS, ALLOC, LOAD, READONLY, CODE
-  1 .data         00000000  00800060  00800060  00000110  2**0
+  1 .data         00000006  00800060  00000136  000001aa  2**0
                   CONTENTS, ALLOC, LOAD, DATA
-  2 .comment      00000030  00000000  00000000  00000110  2**0
+  2 .comment      00000030  00000000  00000000  000001b0  2**0
                   CONTENTS, READONLY
-  3 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  00000140  2**2
+  3 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  000001e0  2**2
                   CONTENTS, READONLY
-  4 .debug_aranges 00000068  00000000  00000000  0000017c  2**0
+  4 .debug_aranges 00000068  00000000  00000000  0000021c  2**0
                   CONTENTS, READONLY, DEBUGGING
-  5 .debug_info   000007a3  00000000  00000000  000001e4  2**0
+  5 .debug_info   000008c2  00000000  00000000  00000284  2**0
                   CONTENTS, READONLY, DEBUGGING
-  6 .debug_abbrev 00000689  00000000  00000000  00000987  2**0
+  6 .debug_abbrev 00000720  00000000  00000000  00000b46  2**0
                   CONTENTS, READONLY, DEBUGGING
-  7 .debug_line   00000333  00000000  00000000  00001010  2**0
+  7 .debug_line   000003cd  00000000  00000000  00001266  2**0
                   CONTENTS, READONLY, DEBUGGING
-  8 .debug_frame  000000dc  00000000  00000000  00001344  2**2
+  8 .debug_frame  000000dc  00000000  00000000  00001634  2**2
                   CONTENTS, READONLY, DEBUGGING
-  9 .debug_str    00000358  00000000  00000000  00001420  2**0
+  9 .debug_str    000003a8  00000000  00000000  00001710  2**0
                   CONTENTS, READONLY, DEBUGGING
- 10 .debug_loc    000001a3  00000000  00000000  00001778  2**0
+ 10 .debug_loc    00000230  00000000  00000000  00001ab8  2**0
                   CONTENTS, READONLY, DEBUGGING
- 11 .debug_ranges 00000058  00000000  00000000  0000191b  2**0
+ 11 .debug_ranges 00000058  00000000  00000000  00001ce8  2**0
                   CONTENTS, READONLY, DEBUGGING
 
 Disassembly of section .text:
 
 00000000 <__vectors>:
    0:	0c 94 2a 00 	jmp	0x54	; 0x54 <__ctors_end>
-   4:	0c 94 46 00 	jmp	0x8c	; 0x8c <__vector_1>
-   8:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__vector_2>
-   c:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
-  10:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
-  14:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
-  18:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
-  1c:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
-  20:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
-  24:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
-  28:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
-  2c:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
-  30:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
-  34:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
-  38:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
-  3c:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
-  40:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
-  44:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
-  48:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
-  4c:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
-  50:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
+   4:	0c 94 83 00 	jmp	0x106	; 0x106 <__vector_1>
+   8:	0c 94 8e 00 	jmp	0x11c	; 0x11c <__vector_2>
+   c:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  10:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  14:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  18:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  1c:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  20:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  24:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  28:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  2c:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  30:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  34:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  38:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  3c:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  40:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  44:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  48:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  4c:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  50:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
 
 00000054 <__ctors_end>:
   54:	11 24       	eor	r1, r1
@@ -60,93 +60,178 @@ Disassembly of section .text:
   5a:	d4 e0       	ldi	r29, 0x04	; 4
   5c:	de bf       	out	0x3e, r29	; 62
   5e:	cd bf       	out	0x3d, r28	; 61
-  60:	0e 94 36 00 	call	0x6c	; 0x6c <main>
-  64:	0c 94 5c 00 	jmp	0xb8	; 0xb8 <_exit>
 
-00000068 <__bad_interrupt>:
-  68:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
+00000060 <__do_copy_data>:
+  60:	10 e0       	ldi	r17, 0x00	; 0
+  62:	a0 e6       	ldi	r26, 0x60	; 96
+  64:	b0 e0       	ldi	r27, 0x00	; 0
+  66:	e6 e3       	ldi	r30, 0x36	; 54
+  68:	f1 e0       	ldi	r31, 0x01	; 1
+  6a:	02 c0       	rjmp	.+4      	; 0x70 <__do_copy_data+0x10>
+  6c:	05 90       	lpm	r0, Z+
+  6e:	0d 92       	st	X+, r0
+  70:	a6 36       	cpi	r26, 0x66	; 102
+  72:	b1 07       	cpc	r27, r17
+  74:	d9 f7       	brne	.-10     	; 0x6c <__do_copy_data+0xc>
+  76:	0e 94 56 00 	call	0xac	; 0xac <main>
+  7a:	0c 94 99 00 	jmp	0x132	; 0x132 <_exit>
 
-0000006c <main>:
-#include <avr/interrupt.h>	//INT0: fire sensor, INT1: water level
+0000007e <__bad_interrupt>:
+  7e:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
+
+00000082 <uartInit>:
+	ADMUX=adc_input|ref;								// Select ADC Pin
+	_delay_us(9);										// Delay needed for the stabilization of the ADC input voltage
+	ADCSRA|=0x48;										// Start the AD conversion
+	while ((ADCSRA & 0x10)==0);							// Wait for the AD conversion to complete
+	return ADCW;
+  82:	8a b1       	in	r24, 0x0a	; 10
+  84:	88 61       	ori	r24, 0x18	; 24
+  86:	8a b9       	out	0x0a, r24	; 10
+  88:	80 b5       	in	r24, 0x20	; 32
+  8a:	86 68       	ori	r24, 0x86	; 134
+  8c:	80 bd       	out	0x20, r24	; 32
+  8e:	88 e0       	ldi	r24, 0x08	; 8
+  90:	89 b9       	out	0x09, r24	; 9
+  92:	08 95       	ret
+
+00000094 <putStr>:
+  94:	fc 01       	movw	r30, r24
+  96:	90 81       	ld	r25, Z
+  98:	99 23       	and	r25, r25
+  9a:	39 f0       	breq	.+14     	; 0xaa <putStr+0x16>
+  9c:	31 96       	adiw	r30, 0x01	; 1
+  9e:	5d 9b       	sbis	0x0b, 5	; 11
+  a0:	fe cf       	rjmp	.-4      	; 0x9e <putStr+0xa>
+  a2:	9c b9       	out	0x0c, r25	; 12
+  a4:	91 91       	ld	r25, Z+
+  a6:	91 11       	cpse	r25, r1
+  a8:	fa cf       	rjmp	.-12     	; 0x9e <putStr+0xa>
+  aa:	08 95       	ret
+
+000000ac <main>:
+#include <util/delay.h>
 #include "IoT.h"
 
 int main(void)
 {
+	uartInit();
+  ac:	0e 94 41 00 	call	0x82	; 0x82 <uartInit>
 	GICR |= (1<<INT0);
-  6c:	8b b7       	in	r24, 0x3b	; 59
-  6e:	80 64       	ori	r24, 0x40	; 64
-  70:	8b bf       	out	0x3b, r24	; 59
+  b0:	8b b7       	in	r24, 0x3b	; 59
+  b2:	80 64       	ori	r24, 0x40	; 64
+  b4:	8b bf       	out	0x3b, r24	; 59
 	GICR |= (1<<INT1);
-  72:	8b b7       	in	r24, 0x3b	; 59
-  74:	80 68       	ori	r24, 0x80	; 128
-  76:	8b bf       	out	0x3b, r24	; 59
-	MCUCR = 0x0F;	//rising edge of water level, fire sensor respectively 
-  78:	8f e0       	ldi	r24, 0x0F	; 15
-  7a:	85 bf       	out	0x35, r24	; 53
+  b6:	8b b7       	in	r24, 0x3b	; 59
+  b8:	80 68       	ori	r24, 0x80	; 128
+  ba:	8b bf       	out	0x3b, r24	; 59
+	MCUCR = 0x0E;	//rising edge of water level, fire sensor respectively 
+  bc:	8e e0       	ldi	r24, 0x0E	; 14
+  be:	85 bf       	out	0x35, r24	; 53
 					/*MCUCR bit 4-0: INT1,INT1,INT0,INT0
 					  00-> low level trigger
 					  01-> trigger on both edges
 					  10-> trigger on falling edge
 					  11-> trigger on rising edge*/
 	sei();
-  7c:	78 94       	sei
+  c0:	78 94       	sei
 	DDRA |= 0b10000000;
-  7e:	d7 9a       	sbi	0x1a, 7	; 26
+  c2:	d7 9a       	sbi	0x1a, 7	; 26
 	DDRB |=(1<<PINB4);
-  80:	bc 9a       	sbi	0x17, 4	; 23
-	
+  c4:	bc 9a       	sbi	0x17, 4	; 23
+	DDRD |=(1<<PIND2);
+  c6:	8a 9a       	sbi	0x11, 2	; 17
     /* Replace with your application code */
     while (1) 
     {
-		if(~(GICR && (1<<INT0))) {PORTA &= ~(1<<PINA7);}	//buzzer off
-  82:	8b b7       	in	r24, 0x3b	; 59
-  84:	df 98       	cbi	0x1b, 7	; 27
-		if(~(GICR && (1<<INT1))) {PORTB &= ~(1<<PINB4);}	//water pump off	
-  86:	8b b7       	in	r24, 0x3b	; 59
-  88:	c4 98       	cbi	0x18, 4	; 24
-  8a:	fb cf       	rjmp	.-10     	; 0x82 <main+0x16>
+		if((1<<PIND2) && PIND)
+  c8:	80 b3       	in	r24, 0x10	; 16
+  ca:	88 23       	and	r24, r24
+  cc:	29 f0       	breq	.+10     	; 0xd8 <main+0x2c>
+		{
+			putStr("1");
+  ce:	80 e6       	ldi	r24, 0x60	; 96
+  d0:	90 e0       	ldi	r25, 0x00	; 0
+  d2:	0e 94 4a 00 	call	0x94	; 0x94 <putStr>
+  d6:	04 c0       	rjmp	.+8      	; 0xe0 <main+0x34>
+		}
+		else
+		{
+			putStr("0");
+  d8:	82 e6       	ldi	r24, 0x62	; 98
+  da:	90 e0       	ldi	r25, 0x00	; 0
+  dc:	0e 94 4a 00 	call	0x94	; 0x94 <putStr>
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
 
-0000008c <__vector_1>:
+	__builtin_avr_delay_cycles(__ticks_dc);
+  e0:	2f ef       	ldi	r18, 0xFF	; 255
+  e2:	81 ee       	ldi	r24, 0xE1	; 225
+  e4:	94 e0       	ldi	r25, 0x04	; 4
+  e6:	21 50       	subi	r18, 0x01	; 1
+  e8:	80 40       	sbci	r24, 0x00	; 0
+  ea:	90 40       	sbci	r25, 0x00	; 0
+  ec:	e1 f7       	brne	.-8      	; 0xe6 <main+0x3a>
+  ee:	00 c0       	rjmp	.+0      	; 0xf0 <main+0x44>
+  f0:	00 00       	nop
+		}
+		_delay_ms(100);
+		putStr("\n");
+  f2:	84 e6       	ldi	r24, 0x64	; 100
+  f4:	90 e0       	ldi	r25, 0x00	; 0
+  f6:	0e 94 4a 00 	call	0x94	; 0x94 <putStr>
+		if(GICR && (1<<INT0)) {PORTA &= ~(1<<PINA7);}	//buzzer off
+  fa:	8b b7       	in	r24, 0x3b	; 59
+  fc:	81 11       	cpse	r24, r1
+  fe:	df 98       	cbi	0x1b, 7	; 27
+		if(~(GICR && (1<<INT1))) {PORTB &= ~(1<<PINB4);}	//water pump off	
+ 100:	8b b7       	in	r24, 0x3b	; 59
+ 102:	c4 98       	cbi	0x18, 4	; 24
     }
+ 104:	e1 cf       	rjmp	.-62     	; 0xc8 <main+0x1c>
+
+00000106 <__vector_1>:
 }
 
 ISR(INT0_vect)	
 {
-  8c:	1f 92       	push	r1
-  8e:	0f 92       	push	r0
-  90:	0f b6       	in	r0, 0x3f	; 63
-  92:	0f 92       	push	r0
-  94:	11 24       	eor	r1, r1
+ 106:	1f 92       	push	r1
+ 108:	0f 92       	push	r0
+ 10a:	0f b6       	in	r0, 0x3f	; 63
+ 10c:	0f 92       	push	r0
+ 10e:	11 24       	eor	r1, r1
 	PORTA |= (1<<PINA7);	//buzzer on
-  96:	df 9a       	sbi	0x1b, 7	; 27
+ 110:	df 9a       	sbi	0x1b, 7	; 27
 	//IOT module
 }
-  98:	0f 90       	pop	r0
-  9a:	0f be       	out	0x3f, r0	; 63
-  9c:	0f 90       	pop	r0
-  9e:	1f 90       	pop	r1
-  a0:	18 95       	reti
+ 112:	0f 90       	pop	r0
+ 114:	0f be       	out	0x3f, r0	; 63
+ 116:	0f 90       	pop	r0
+ 118:	1f 90       	pop	r1
+ 11a:	18 95       	reti
 
-000000a2 <__vector_2>:
+0000011c <__vector_2>:
 ISR(INT1_vect)
 {
-  a2:	1f 92       	push	r1
-  a4:	0f 92       	push	r0
-  a6:	0f b6       	in	r0, 0x3f	; 63
-  a8:	0f 92       	push	r0
-  aa:	11 24       	eor	r1, r1
+ 11c:	1f 92       	push	r1
+ 11e:	0f 92       	push	r0
+ 120:	0f b6       	in	r0, 0x3f	; 63
+ 122:	0f 92       	push	r0
+ 124:	11 24       	eor	r1, r1
 	PORTB |= (1<<PINB4);	//LED B4 for water pump
-  ac:	c4 9a       	sbi	0x18, 4	; 24
+ 126:	c4 9a       	sbi	0x18, 4	; 24
 	//IOT module
 }
-  ae:	0f 90       	pop	r0
-  b0:	0f be       	out	0x3f, r0	; 63
-  b2:	0f 90       	pop	r0
-  b4:	1f 90       	pop	r1
-  b6:	18 95       	reti
+ 128:	0f 90       	pop	r0
+ 12a:	0f be       	out	0x3f, r0	; 63
+ 12c:	0f 90       	pop	r0
+ 12e:	1f 90       	pop	r1
+ 130:	18 95       	reti
 
-000000b8 <_exit>:
-  b8:	f8 94       	cli
+00000132 <_exit>:
+ 132:	f8 94       	cli
 
-000000ba <__stop_program>:
-  ba:	ff cf       	rjmp	.-2      	; 0xba <__stop_program>
+00000134 <__stop_program>:
+ 134:	ff cf       	rjmp	.-2      	; 0x134 <__stop_program>
