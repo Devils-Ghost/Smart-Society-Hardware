@@ -3,29 +3,29 @@ project 1.elf:     file format elf32-avr
 
 Sections:
 Idx Name          Size      VMA       LMA       File off  Algn
-  0 .text         00000396  00000000  00000000  00000074  2**1
+  0 .text         00000440  00000000  00000000  00000074  2**1
                   CONTENTS, ALLOC, LOAD, READONLY, CODE
-  1 .data         0000010c  00800060  00000396  0000040a  2**0
+  1 .data         0000010c  00800060  00000440  000004b4  2**0
                   CONTENTS, ALLOC, LOAD, DATA
-  2 .comment      00000030  00000000  00000000  00000516  2**0
+  2 .comment      00000030  00000000  00000000  000005c0  2**0
                   CONTENTS, READONLY
-  3 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  00000548  2**2
+  3 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  000005f0  2**2
                   CONTENTS, READONLY
-  4 .debug_aranges 00000078  00000000  00000000  00000584  2**0
+  4 .debug_aranges 00000078  00000000  00000000  0000062c  2**0
                   CONTENTS, READONLY, DEBUGGING
-  5 .debug_info   00000f28  00000000  00000000  000005fc  2**0
+  5 .debug_info   00001082  00000000  00000000  000006a4  2**0
                   CONTENTS, READONLY, DEBUGGING
-  6 .debug_abbrev 00000763  00000000  00000000  00001524  2**0
+  6 .debug_abbrev 0000077e  00000000  00000000  00001726  2**0
                   CONTENTS, READONLY, DEBUGGING
-  7 .debug_line   00000575  00000000  00000000  00001c87  2**0
+  7 .debug_line   000004f1  00000000  00000000  00001ea4  2**0
                   CONTENTS, READONLY, DEBUGGING
-  8 .debug_frame  000000f4  00000000  00000000  000021fc  2**2
+  8 .debug_frame  000000f4  00000000  00000000  00002398  2**2
                   CONTENTS, READONLY, DEBUGGING
-  9 .debug_str    000003b2  00000000  00000000  000022f0  2**0
+  9 .debug_str    000003b8  00000000  00000000  0000248c  2**0
                   CONTENTS, READONLY, DEBUGGING
- 10 .debug_loc    0000079a  00000000  00000000  000026a2  2**0
+ 10 .debug_loc    00000872  00000000  00000000  00002844  2**0
                   CONTENTS, READONLY, DEBUGGING
- 11 .debug_ranges 00000068  00000000  00000000  00002e3c  2**0
+ 11 .debug_ranges 00000068  00000000  00000000  000030b6  2**0
                   CONTENTS, READONLY, DEBUGGING
 
 Disassembly of section .text:
@@ -65,8 +65,8 @@ Disassembly of section .text:
   60:	11 e0       	ldi	r17, 0x01	; 1
   62:	a0 e6       	ldi	r26, 0x60	; 96
   64:	b0 e0       	ldi	r27, 0x00	; 0
-  66:	e6 e9       	ldi	r30, 0x96	; 150
-  68:	f3 e0       	ldi	r31, 0x03	; 3
+  66:	e0 e4       	ldi	r30, 0x40	; 64
+  68:	f4 e0       	ldi	r31, 0x04	; 4
   6a:	02 c0       	rjmp	.+4      	; 0x70 <__do_copy_data+0x10>
   6c:	05 90       	lpm	r0, Z+
   6e:	0d 92       	st	X+, r0
@@ -87,8 +87,8 @@ Disassembly of section .text:
   80:	ac 36       	cpi	r26, 0x6C	; 108
   82:	b2 07       	cpc	r27, r18
   84:	e1 f7       	brne	.-8      	; 0x7e <.do_clear_bss_loop>
-  86:	0e 94 6b 01 	call	0x2d6	; 0x2d6 <main>
-  8a:	0c 94 c9 01 	jmp	0x392	; 0x392 <_exit>
+  86:	0e 94 b1 01 	call	0x362	; 0x362 <main>
+  8a:	0c 94 1e 02 	jmp	0x43c	; 0x43c <_exit>
 
 0000008e <__bad_interrupt>:
   8e:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
@@ -106,8 +106,8 @@ Disassembly of section .text:
   98:	89 2b       	or	r24, r25
   9a:	87 b9       	out	0x07, r24	; 7
   9c:	36 9a       	sbi	0x06, 6	; 6
-  9e:	89 ef       	ldi	r24, 0xF9	; 249
-  a0:	90 e0       	ldi	r25, 0x00	; 0
+  9e:	8f e9       	ldi	r24, 0x9F	; 159
+  a0:	9f e0       	ldi	r25, 0x0F	; 15
   a2:	01 97       	sbiw	r24, 0x01	; 1
   a4:	f1 f7       	brne	.-4      	; 0xa2 <getdata+0x10>
   a6:	00 c0       	rjmp	.+0      	; 0xa8 <getdata+0x16>
@@ -144,446 +144,537 @@ Disassembly of section .text:
   da:	89 91       	ld	r24, Y+
   dc:	81 11       	cpse	r24, r1
   de:	fb cf       	rjmp	.-10     	; 0xd6 <uart_string+0xe>
-  e0:	87 ea       	ldi	r24, 0xA7	; 167
-  e2:	91 e6       	ldi	r25, 0x61	; 97
-  e4:	01 97       	sbiw	r24, 0x01	; 1
-  e6:	f1 f7       	brne	.-4      	; 0xe4 <uart_string+0x1c>
-  e8:	00 c0       	rjmp	.+0      	; 0xea <uart_string+0x22>
-  ea:	00 00       	nop
-  ec:	df 91       	pop	r29
-  ee:	cf 91       	pop	r28
-  f0:	08 95       	ret
+  e0:	2f ef       	ldi	r18, 0xFF	; 255
+  e2:	81 ee       	ldi	r24, 0xE1	; 225
+  e4:	94 e0       	ldi	r25, 0x04	; 4
+  e6:	21 50       	subi	r18, 0x01	; 1
+  e8:	80 40       	sbci	r24, 0x00	; 0
+  ea:	90 40       	sbci	r25, 0x00	; 0
+  ec:	e1 f7       	brne	.-8      	; 0xe6 <uart_string+0x1e>
+  ee:	00 c0       	rjmp	.+0      	; 0xf0 <uart_string+0x28>
+  f0:	00 00       	nop
+  f2:	df 91       	pop	r29
+  f4:	cf 91       	pop	r28
+  f6:	08 95       	ret
 
-000000f2 <uart_num>:
-  f2:	cf 93       	push	r28
-  f4:	df 93       	push	r29
-  f6:	28 2f       	mov	r18, r24
-  f8:	39 e2       	ldi	r19, 0x29	; 41
-  fa:	83 9f       	mul	r24, r19
-  fc:	31 2d       	mov	r19, r1
-  fe:	11 24       	eor	r1, r1
- 100:	32 95       	swap	r19
- 102:	3f 70       	andi	r19, 0x0F	; 15
- 104:	4c e9       	ldi	r20, 0x9C	; 156
- 106:	43 03       	mulsu	r20, r19
- 108:	c0 01       	movw	r24, r0
- 10a:	11 24       	eor	r1, r1
- 10c:	82 0f       	add	r24, r18
- 10e:	91 1d       	adc	r25, r1
- 110:	6a e0       	ldi	r22, 0x0A	; 10
- 112:	70 e0       	ldi	r23, 0x00	; 0
- 114:	0e 94 a1 01 	call	0x342	; 0x342 <__divmodhi4>
- 118:	d6 2f       	mov	r29, r22
- 11a:	20 5d       	subi	r18, 0xD0	; 208
- 11c:	c2 2f       	mov	r28, r18
- 11e:	34 9f       	mul	r19, r20
- 120:	c0 0d       	add	r28, r0
- 122:	11 24       	eor	r1, r1
- 124:	80 e3       	ldi	r24, 0x30	; 48
- 126:	83 0f       	add	r24, r19
- 128:	0e 94 60 00 	call	0xc0	; 0xc0 <uart_char>
- 12c:	80 e3       	ldi	r24, 0x30	; 48
- 12e:	8d 0f       	add	r24, r29
- 130:	0e 94 60 00 	call	0xc0	; 0xc0 <uart_char>
- 134:	dd 0f       	add	r29, r29
- 136:	8d 2f       	mov	r24, r29
- 138:	88 0f       	add	r24, r24
- 13a:	88 0f       	add	r24, r24
- 13c:	d8 0f       	add	r29, r24
- 13e:	8c 2f       	mov	r24, r28
- 140:	8d 1b       	sub	r24, r29
- 142:	0e 94 60 00 	call	0xc0	; 0xc0 <uart_char>
- 146:	df 91       	pop	r29
- 148:	cf 91       	pop	r28
- 14a:	08 95       	ret
+000000f8 <uart_num>:
+  f8:	cf 93       	push	r28
+  fa:	df 93       	push	r29
+  fc:	28 2f       	mov	r18, r24
+  fe:	39 e2       	ldi	r19, 0x29	; 41
+ 100:	83 9f       	mul	r24, r19
+ 102:	31 2d       	mov	r19, r1
+ 104:	11 24       	eor	r1, r1
+ 106:	32 95       	swap	r19
+ 108:	3f 70       	andi	r19, 0x0F	; 15
+ 10a:	4c e9       	ldi	r20, 0x9C	; 156
+ 10c:	43 03       	mulsu	r20, r19
+ 10e:	c0 01       	movw	r24, r0
+ 110:	11 24       	eor	r1, r1
+ 112:	82 0f       	add	r24, r18
+ 114:	91 1d       	adc	r25, r1
+ 116:	6a e0       	ldi	r22, 0x0A	; 10
+ 118:	70 e0       	ldi	r23, 0x00	; 0
+ 11a:	0e 94 f6 01 	call	0x3ec	; 0x3ec <__divmodhi4>
+ 11e:	d6 2f       	mov	r29, r22
+ 120:	20 5d       	subi	r18, 0xD0	; 208
+ 122:	c2 2f       	mov	r28, r18
+ 124:	34 9f       	mul	r19, r20
+ 126:	c0 0d       	add	r28, r0
+ 128:	11 24       	eor	r1, r1
+ 12a:	80 e3       	ldi	r24, 0x30	; 48
+ 12c:	83 0f       	add	r24, r19
+ 12e:	0e 94 60 00 	call	0xc0	; 0xc0 <uart_char>
+ 132:	80 e3       	ldi	r24, 0x30	; 48
+ 134:	8d 0f       	add	r24, r29
+ 136:	0e 94 60 00 	call	0xc0	; 0xc0 <uart_char>
+ 13a:	dd 0f       	add	r29, r29
+ 13c:	8d 2f       	mov	r24, r29
+ 13e:	88 0f       	add	r24, r24
+ 140:	88 0f       	add	r24, r24
+ 142:	d8 0f       	add	r29, r24
+ 144:	8c 2f       	mov	r24, r28
+ 146:	8d 1b       	sub	r24, r29
+ 148:	0e 94 60 00 	call	0xc0	; 0xc0 <uart_char>
+ 14c:	df 91       	pop	r29
+ 14e:	cf 91       	pop	r28
+ 150:	08 95       	ret
 
-0000014c <ldr_check>:
+00000152 <ldr_check>:
 #include <util/delay.h>
 #include "adc.h"
 #include "uart.h"
 
 void ldr_check()
 {
- 14c:	cf 93       	push	r28
+ 152:	cf 93       	push	r28
 	unsigned char digital;
 	digital=getdata(0);
- 14e:	80 e0       	ldi	r24, 0x00	; 0
- 150:	0e 94 49 00 	call	0x92	; 0x92 <getdata>
- 154:	c8 2f       	mov	r28, r24
+ 154:	80 e0       	ldi	r24, 0x00	; 0
+ 156:	0e 94 49 00 	call	0x92	; 0x92 <getdata>
+ 15a:	c8 2f       	mov	r28, r24
 	PORTB |= 1<<PINB0;
- 156:	c0 9a       	sbi	0x18, 0	; 24
+ 15c:	c0 9a       	sbi	0x18, 0	; 24
 	uart_string("AT+CIPSTART=\"TCP\",\"api.thingspeak.com\",80\r\n");
- 158:	80 e6       	ldi	r24, 0x60	; 96
- 15a:	90 e0       	ldi	r25, 0x00	; 0
- 15c:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
- 160:	2f e7       	ldi	r18, 0x7F	; 127
- 162:	8a e1       	ldi	r24, 0x1A	; 26
- 164:	96 e0       	ldi	r25, 0x06	; 6
- 166:	21 50       	subi	r18, 0x01	; 1
- 168:	80 40       	sbci	r24, 0x00	; 0
- 16a:	90 40       	sbci	r25, 0x00	; 0
- 16c:	e1 f7       	brne	.-8      	; 0x166 <ldr_check+0x1a>
- 16e:	00 c0       	rjmp	.+0      	; 0x170 <ldr_check+0x24>
- 170:	00 00       	nop
+ 15e:	80 e6       	ldi	r24, 0x60	; 96
+ 160:	90 e0       	ldi	r25, 0x00	; 0
+ 162:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
+ 166:	2f ef       	ldi	r18, 0xFF	; 255
+ 168:	37 ea       	ldi	r19, 0xA7	; 167
+ 16a:	81 e6       	ldi	r24, 0x61	; 97
+ 16c:	21 50       	subi	r18, 0x01	; 1
+ 16e:	30 40       	sbci	r19, 0x00	; 0
+ 170:	80 40       	sbci	r24, 0x00	; 0
+ 172:	e1 f7       	brne	.-8      	; 0x16c <ldr_check+0x1a>
+ 174:	00 c0       	rjmp	.+0      	; 0x176 <ldr_check+0x24>
+ 176:	00 00       	nop
 	_delay_ms(2000);
 	uart_string("AT+CIPSEND=51\r\n");
- 172:	8c e8       	ldi	r24, 0x8C	; 140
- 174:	90 e0       	ldi	r25, 0x00	; 0
- 176:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
- 17a:	87 ea       	ldi	r24, 0xA7	; 167
- 17c:	91 e6       	ldi	r25, 0x61	; 97
- 17e:	01 97       	sbiw	r24, 0x01	; 1
- 180:	f1 f7       	brne	.-4      	; 0x17e <ldr_check+0x32>
- 182:	00 c0       	rjmp	.+0      	; 0x184 <ldr_check+0x38>
- 184:	00 00       	nop
+ 178:	8c e8       	ldi	r24, 0x8C	; 140
+ 17a:	90 e0       	ldi	r25, 0x00	; 0
+ 17c:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
+ 180:	9f ef       	ldi	r25, 0xFF	; 255
+ 182:	21 ee       	ldi	r18, 0xE1	; 225
+ 184:	34 e0       	ldi	r19, 0x04	; 4
+ 186:	91 50       	subi	r25, 0x01	; 1
+ 188:	20 40       	sbci	r18, 0x00	; 0
+ 18a:	30 40       	sbci	r19, 0x00	; 0
+ 18c:	e1 f7       	brne	.-8      	; 0x186 <ldr_check+0x34>
+ 18e:	00 c0       	rjmp	.+0      	; 0x190 <ldr_check+0x3e>
+ 190:	00 00       	nop
 	_delay_ms(100);
 	uart_string("GET /update?api_key=0TGZ9LBUZMJOHBXT&field1=");
- 186:	8c e9       	ldi	r24, 0x9C	; 156
- 188:	90 e0       	ldi	r25, 0x00	; 0
- 18a:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
+ 192:	8c e9       	ldi	r24, 0x9C	; 156
+ 194:	90 e0       	ldi	r25, 0x00	; 0
+ 196:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
 	uart_num(digital);
- 18e:	8c 2f       	mov	r24, r28
- 190:	0e 94 79 00 	call	0xf2	; 0xf2 <uart_num>
+ 19a:	8c 2f       	mov	r24, r28
+ 19c:	0e 94 7c 00 	call	0xf8	; 0xf8 <uart_num>
+	uart_string("\r\n");
+ 1a0:	88 e6       	ldi	r24, 0x68	; 104
+ 1a2:	91 e0       	ldi	r25, 0x01	; 1
+ 1a4:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
 	if(digital<100)
- 194:	c4 36       	cpi	r28, 0x64	; 100
- 196:	10 f4       	brcc	.+4      	; 0x19c <ldr_check+0x50>
+ 1a8:	c4 36       	cpi	r28, 0x64	; 100
+ 1aa:	10 f4       	brcc	.+4      	; 0x1b0 <ldr_check+0x5e>
 	{
 		PORTB |= 1<<PINB7;
- 198:	c7 9a       	sbi	0x18, 7	; 24
- 19a:	01 c0       	rjmp	.+2      	; 0x19e <ldr_check+0x52>
+ 1ac:	c7 9a       	sbi	0x18, 7	; 24
+ 1ae:	01 c0       	rjmp	.+2      	; 0x1b2 <ldr_check+0x60>
 	}
 	else
 	{
 		PORTB &= ~(1<<PINB7);
- 19c:	c7 98       	cbi	0x18, 7	; 24
+ 1b0:	c7 98       	cbi	0x18, 7	; 24
+ 1b2:	8f ef       	ldi	r24, 0xFF	; 255
+ 1b4:	91 ee       	ldi	r25, 0xE1	; 225
+ 1b6:	24 e0       	ldi	r18, 0x04	; 4
+ 1b8:	81 50       	subi	r24, 0x01	; 1
+ 1ba:	90 40       	sbci	r25, 0x00	; 0
+ 1bc:	20 40       	sbci	r18, 0x00	; 0
+ 1be:	e1 f7       	brne	.-8      	; 0x1b8 <ldr_check+0x66>
+ 1c0:	00 c0       	rjmp	.+0      	; 0x1c2 <ldr_check+0x70>
+ 1c2:	00 00       	nop
 	}
-	uart_string("\r\n");
- 19e:	88 e6       	ldi	r24, 0x68	; 104
- 1a0:	91 e0       	ldi	r25, 0x01	; 1
- 1a2:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
- 1a6:	87 ea       	ldi	r24, 0xA7	; 167
- 1a8:	91 e6       	ldi	r25, 0x61	; 97
- 1aa:	01 97       	sbiw	r24, 0x01	; 1
- 1ac:	f1 f7       	brne	.-4      	; 0x1aa <ldr_check+0x5e>
- 1ae:	00 c0       	rjmp	.+0      	; 0x1b0 <ldr_check+0x64>
- 1b0:	00 00       	nop
 	_delay_ms(100);
 	uart_string("AT+CIPCLOSE\r\n");
- 1b2:	89 ec       	ldi	r24, 0xC9	; 201
- 1b4:	90 e0       	ldi	r25, 0x00	; 0
- 1b6:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
- 1ba:	9f eb       	ldi	r25, 0xBF	; 191
- 1bc:	26 ec       	ldi	r18, 0xC6	; 198
- 1be:	8d e2       	ldi	r24, 0x2D	; 45
- 1c0:	91 50       	subi	r25, 0x01	; 1
- 1c2:	20 40       	sbci	r18, 0x00	; 0
- 1c4:	80 40       	sbci	r24, 0x00	; 0
- 1c6:	e1 f7       	brne	.-8      	; 0x1c0 <ldr_check+0x74>
- 1c8:	00 c0       	rjmp	.+0      	; 0x1ca <ldr_check+0x7e>
- 1ca:	00 00       	nop
+ 1c4:	89 ec       	ldi	r24, 0xC9	; 201
+ 1c6:	90 e0       	ldi	r25, 0x00	; 0
+ 1c8:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
+ 1cc:	3f ef       	ldi	r19, 0xFF	; 255
+ 1ce:	89 e5       	ldi	r24, 0x59	; 89
+ 1d0:	92 e6       	ldi	r25, 0x62	; 98
+ 1d2:	22 e0       	ldi	r18, 0x02	; 2
+ 1d4:	31 50       	subi	r19, 0x01	; 1
+ 1d6:	80 40       	sbci	r24, 0x00	; 0
+ 1d8:	90 40       	sbci	r25, 0x00	; 0
+ 1da:	20 40       	sbci	r18, 0x00	; 0
+ 1dc:	d9 f7       	brne	.-10     	; 0x1d4 <ldr_check+0x82>
+ 1de:	00 c0       	rjmp	.+0      	; 0x1e0 <ldr_check+0x8e>
+ 1e0:	00 00       	nop
 	_delay_ms(15000);
 	PORTB &= ~(1<<PINB0);
- 1cc:	c0 98       	cbi	0x18, 0	; 24
+ 1e2:	c0 98       	cbi	0x18, 0	; 24
+ 1e4:	3f ef       	ldi	r19, 0xFF	; 255
+ 1e6:	87 ea       	ldi	r24, 0xA7	; 167
+ 1e8:	91 e6       	ldi	r25, 0x61	; 97
+ 1ea:	31 50       	subi	r19, 0x01	; 1
+ 1ec:	80 40       	sbci	r24, 0x00	; 0
+ 1ee:	90 40       	sbci	r25, 0x00	; 0
+ 1f0:	e1 f7       	brne	.-8      	; 0x1ea <ldr_check+0x98>
+ 1f2:	00 c0       	rjmp	.+0      	; 0x1f4 <ldr_check+0xa2>
+ 1f4:	00 00       	nop
+	_delay_ms(2000);
 }
- 1ce:	cf 91       	pop	r28
- 1d0:	08 95       	ret
+ 1f6:	cf 91       	pop	r28
+ 1f8:	08 95       	ret
 
-000001d2 <fire_check>:
+000001fa <fire_check>:
 void fire_check()
 {
 	PORTB |= 1<<PINB0;
- 1d2:	c0 9a       	sbi	0x18, 0	; 24
+ 1fa:	c0 9a       	sbi	0x18, 0	; 24
 	uart_string("AT+CIPSTART=\"TCP\",\"api.thingspeak.com\",80\r\n");
- 1d4:	80 e6       	ldi	r24, 0x60	; 96
- 1d6:	90 e0       	ldi	r25, 0x00	; 0
- 1d8:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
- 1dc:	2f e7       	ldi	r18, 0x7F	; 127
- 1de:	8a e1       	ldi	r24, 0x1A	; 26
- 1e0:	96 e0       	ldi	r25, 0x06	; 6
- 1e2:	21 50       	subi	r18, 0x01	; 1
- 1e4:	80 40       	sbci	r24, 0x00	; 0
- 1e6:	90 40       	sbci	r25, 0x00	; 0
- 1e8:	e1 f7       	brne	.-8      	; 0x1e2 <fire_check+0x10>
- 1ea:	00 c0       	rjmp	.+0      	; 0x1ec <fire_check+0x1a>
- 1ec:	00 00       	nop
+ 1fc:	80 e6       	ldi	r24, 0x60	; 96
+ 1fe:	90 e0       	ldi	r25, 0x00	; 0
+ 200:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
+ 204:	2f ef       	ldi	r18, 0xFF	; 255
+ 206:	37 ea       	ldi	r19, 0xA7	; 167
+ 208:	81 e6       	ldi	r24, 0x61	; 97
+ 20a:	21 50       	subi	r18, 0x01	; 1
+ 20c:	30 40       	sbci	r19, 0x00	; 0
+ 20e:	80 40       	sbci	r24, 0x00	; 0
+ 210:	e1 f7       	brne	.-8      	; 0x20a <fire_check+0x10>
+ 212:	00 c0       	rjmp	.+0      	; 0x214 <fire_check+0x1a>
+ 214:	00 00       	nop
 	_delay_ms(2000);
 	uart_string("AT+CIPSEND=51\r\n");
- 1ee:	8c e8       	ldi	r24, 0x8C	; 140
- 1f0:	90 e0       	ldi	r25, 0x00	; 0
- 1f2:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
- 1f6:	87 ea       	ldi	r24, 0xA7	; 167
- 1f8:	91 e6       	ldi	r25, 0x61	; 97
- 1fa:	01 97       	sbiw	r24, 0x01	; 1
- 1fc:	f1 f7       	brne	.-4      	; 0x1fa <fire_check+0x28>
- 1fe:	00 c0       	rjmp	.+0      	; 0x200 <fire_check+0x2e>
- 200:	00 00       	nop
+ 216:	8c e8       	ldi	r24, 0x8C	; 140
+ 218:	90 e0       	ldi	r25, 0x00	; 0
+ 21a:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
+ 21e:	9f ef       	ldi	r25, 0xFF	; 255
+ 220:	21 ee       	ldi	r18, 0xE1	; 225
+ 222:	34 e0       	ldi	r19, 0x04	; 4
+ 224:	91 50       	subi	r25, 0x01	; 1
+ 226:	20 40       	sbci	r18, 0x00	; 0
+ 228:	30 40       	sbci	r19, 0x00	; 0
+ 22a:	e1 f7       	brne	.-8      	; 0x224 <fire_check+0x2a>
+ 22c:	00 c0       	rjmp	.+0      	; 0x22e <fire_check+0x34>
+ 22e:	00 00       	nop
 	_delay_ms(100);
-	uart_string("GET /update?api_key=0TGZ9LBUZMJOHBXT&field2=");
- 202:	87 ed       	ldi	r24, 0xD7	; 215
- 204:	90 e0       	ldi	r25, 0x00	; 0
- 206:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
 	if((1<<PINC7) && PINC)
- 20a:	83 b3       	in	r24, 0x13	; 19
- 20c:	88 23       	and	r24, r24
- 20e:	29 f0       	breq	.+10     	; 0x21a <fire_check+0x48>
+ 230:	83 b3       	in	r24, 0x13	; 19
+ 232:	88 23       	and	r24, r24
+ 234:	69 f0       	breq	.+26     	; 0x250 <fire_check+0x56>
 	{
-		uart_num(1);			//test values send 1 as 1 or "1"
- 210:	81 e0       	ldi	r24, 0x01	; 1
- 212:	0e 94 79 00 	call	0xf2	; 0xf2 <uart_num>
+		uart_string("GET /update?api_key=0TGZ9LBUZMJOHBXT&field2=");
+ 236:	87 ed       	ldi	r24, 0xD7	; 215
+ 238:	90 e0       	ldi	r25, 0x00	; 0
+ 23a:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
+		uart_char('1');			//test values send 1 as 1 or "1"
+ 23e:	81 e3       	ldi	r24, 0x31	; 49
+ 240:	0e 94 60 00 	call	0xc0	; 0xc0 <uart_char>
+		uart_string("\r\n");
+ 244:	88 e6       	ldi	r24, 0x68	; 104
+ 246:	91 e0       	ldi	r25, 0x01	; 1
+ 248:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
 		PORTB &= ~(1<<PINB6);
- 216:	c6 98       	cbi	0x18, 6	; 24
- 218:	04 c0       	rjmp	.+8      	; 0x222 <fire_check+0x50>
+ 24c:	c6 98       	cbi	0x18, 6	; 24
+ 24e:	0c c0       	rjmp	.+24     	; 0x268 <fire_check+0x6e>
 	}
 	else
 	{
-		uart_num(0);			//test values
- 21a:	80 e0       	ldi	r24, 0x00	; 0
- 21c:	0e 94 79 00 	call	0xf2	; 0xf2 <uart_num>
+		uart_string("GET /update?api_key=0TGZ9LBUZMJOHBXT&field2=");
+ 250:	87 ed       	ldi	r24, 0xD7	; 215
+ 252:	90 e0       	ldi	r25, 0x00	; 0
+ 254:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
+		uart_char('0');			//test values
+ 258:	80 e3       	ldi	r24, 0x30	; 48
+ 25a:	0e 94 60 00 	call	0xc0	; 0xc0 <uart_char>
+		uart_string("\r\n");
+ 25e:	88 e6       	ldi	r24, 0x68	; 104
+ 260:	91 e0       	ldi	r25, 0x01	; 1
+ 262:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
 		PORTB |= (1<<PINB6);
- 220:	c6 9a       	sbi	0x18, 6	; 24
+ 266:	c6 9a       	sbi	0x18, 6	; 24
+ 268:	8f ef       	ldi	r24, 0xFF	; 255
+ 26a:	91 ee       	ldi	r25, 0xE1	; 225
+ 26c:	24 e0       	ldi	r18, 0x04	; 4
+ 26e:	81 50       	subi	r24, 0x01	; 1
+ 270:	90 40       	sbci	r25, 0x00	; 0
+ 272:	20 40       	sbci	r18, 0x00	; 0
+ 274:	e1 f7       	brne	.-8      	; 0x26e <fire_check+0x74>
+ 276:	00 c0       	rjmp	.+0      	; 0x278 <fire_check+0x7e>
+ 278:	00 00       	nop
 	}
-	uart_string("\r\n");
- 222:	88 e6       	ldi	r24, 0x68	; 104
- 224:	91 e0       	ldi	r25, 0x01	; 1
- 226:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
- 22a:	87 ea       	ldi	r24, 0xA7	; 167
- 22c:	91 e6       	ldi	r25, 0x61	; 97
- 22e:	01 97       	sbiw	r24, 0x01	; 1
- 230:	f1 f7       	brne	.-4      	; 0x22e <fire_check+0x5c>
- 232:	00 c0       	rjmp	.+0      	; 0x234 <fire_check+0x62>
- 234:	00 00       	nop
 	_delay_ms(100);
 	uart_string("AT+CIPCLOSE\r\n");
- 236:	89 ec       	ldi	r24, 0xC9	; 201
- 238:	90 e0       	ldi	r25, 0x00	; 0
- 23a:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
- 23e:	9f eb       	ldi	r25, 0xBF	; 191
- 240:	26 ec       	ldi	r18, 0xC6	; 198
- 242:	8d e2       	ldi	r24, 0x2D	; 45
- 244:	91 50       	subi	r25, 0x01	; 1
- 246:	20 40       	sbci	r18, 0x00	; 0
- 248:	80 40       	sbci	r24, 0x00	; 0
- 24a:	e1 f7       	brne	.-8      	; 0x244 <fire_check+0x72>
- 24c:	00 c0       	rjmp	.+0      	; 0x24e <fire_check+0x7c>
- 24e:	00 00       	nop
+ 27a:	89 ec       	ldi	r24, 0xC9	; 201
+ 27c:	90 e0       	ldi	r25, 0x00	; 0
+ 27e:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
+ 282:	3f ef       	ldi	r19, 0xFF	; 255
+ 284:	89 e5       	ldi	r24, 0x59	; 89
+ 286:	92 e6       	ldi	r25, 0x62	; 98
+ 288:	22 e0       	ldi	r18, 0x02	; 2
+ 28a:	31 50       	subi	r19, 0x01	; 1
+ 28c:	80 40       	sbci	r24, 0x00	; 0
+ 28e:	90 40       	sbci	r25, 0x00	; 0
+ 290:	20 40       	sbci	r18, 0x00	; 0
+ 292:	d9 f7       	brne	.-10     	; 0x28a <fire_check+0x90>
+ 294:	00 c0       	rjmp	.+0      	; 0x296 <fire_check+0x9c>
+ 296:	00 00       	nop
 	_delay_ms(15000);
 	PORTB &= ~(1<<PINB0);
- 250:	c0 98       	cbi	0x18, 0	; 24
- 252:	08 95       	ret
+ 298:	c0 98       	cbi	0x18, 0	; 24
+ 29a:	3f ef       	ldi	r19, 0xFF	; 255
+ 29c:	83 e2       	ldi	r24, 0x23	; 35
+ 29e:	94 ef       	ldi	r25, 0xF4	; 244
+ 2a0:	31 50       	subi	r19, 0x01	; 1
+ 2a2:	80 40       	sbci	r24, 0x00	; 0
+ 2a4:	90 40       	sbci	r25, 0x00	; 0
+ 2a6:	e1 f7       	brne	.-8      	; 0x2a0 <fire_check+0xa6>
+ 2a8:	00 c0       	rjmp	.+0      	; 0x2aa <fire_check+0xb0>
+ 2aa:	00 00       	nop
+ 2ac:	08 95       	ret
 
-00000254 <garbage_check>:
+000002ae <garbage_check>:
+	_delay_ms(5000);
 }
 void garbage_check()
 {
 	PORTB |= 1<<PINB0;
- 254:	c0 9a       	sbi	0x18, 0	; 24
+ 2ae:	c0 9a       	sbi	0x18, 0	; 24
 	uart_string("AT+CIPSTART=\"TCP\",\"api.thingspeak.com\",80\r\n");
- 256:	80 e6       	ldi	r24, 0x60	; 96
- 258:	90 e0       	ldi	r25, 0x00	; 0
- 25a:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
- 25e:	2f e7       	ldi	r18, 0x7F	; 127
- 260:	8a e1       	ldi	r24, 0x1A	; 26
- 262:	96 e0       	ldi	r25, 0x06	; 6
- 264:	21 50       	subi	r18, 0x01	; 1
- 266:	80 40       	sbci	r24, 0x00	; 0
- 268:	90 40       	sbci	r25, 0x00	; 0
- 26a:	e1 f7       	brne	.-8      	; 0x264 <garbage_check+0x10>
- 26c:	00 c0       	rjmp	.+0      	; 0x26e <garbage_check+0x1a>
- 26e:	00 00       	nop
+ 2b0:	80 e6       	ldi	r24, 0x60	; 96
+ 2b2:	90 e0       	ldi	r25, 0x00	; 0
+ 2b4:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
+ 2b8:	2f ef       	ldi	r18, 0xFF	; 255
+ 2ba:	37 ea       	ldi	r19, 0xA7	; 167
+ 2bc:	81 e6       	ldi	r24, 0x61	; 97
+ 2be:	21 50       	subi	r18, 0x01	; 1
+ 2c0:	30 40       	sbci	r19, 0x00	; 0
+ 2c2:	80 40       	sbci	r24, 0x00	; 0
+ 2c4:	e1 f7       	brne	.-8      	; 0x2be <garbage_check+0x10>
+ 2c6:	00 c0       	rjmp	.+0      	; 0x2c8 <garbage_check+0x1a>
+ 2c8:	00 00       	nop
 	_delay_ms(2000);
 	uart_string("AT+CIPSEND=51\r\n");
- 270:	8c e8       	ldi	r24, 0x8C	; 140
- 272:	90 e0       	ldi	r25, 0x00	; 0
- 274:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
- 278:	87 ea       	ldi	r24, 0xA7	; 167
- 27a:	91 e6       	ldi	r25, 0x61	; 97
- 27c:	01 97       	sbiw	r24, 0x01	; 1
- 27e:	f1 f7       	brne	.-4      	; 0x27c <garbage_check+0x28>
- 280:	00 c0       	rjmp	.+0      	; 0x282 <garbage_check+0x2e>
- 282:	00 00       	nop
+ 2ca:	8c e8       	ldi	r24, 0x8C	; 140
+ 2cc:	90 e0       	ldi	r25, 0x00	; 0
+ 2ce:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
+ 2d2:	9f ef       	ldi	r25, 0xFF	; 255
+ 2d4:	21 ee       	ldi	r18, 0xE1	; 225
+ 2d6:	34 e0       	ldi	r19, 0x04	; 4
+ 2d8:	91 50       	subi	r25, 0x01	; 1
+ 2da:	20 40       	sbci	r18, 0x00	; 0
+ 2dc:	30 40       	sbci	r19, 0x00	; 0
+ 2de:	e1 f7       	brne	.-8      	; 0x2d8 <garbage_check+0x2a>
+ 2e0:	00 c0       	rjmp	.+0      	; 0x2e2 <garbage_check+0x34>
+ 2e2:	00 00       	nop
 	_delay_ms(100);
-	uart_string("GET /update?api_key=0TGZ9LBUZMJOHBXT&field6=");
- 284:	84 e0       	ldi	r24, 0x04	; 4
- 286:	91 e0       	ldi	r25, 0x01	; 1
- 288:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
-	if((1<<PINC5) && PINC)
- 28c:	83 b3       	in	r24, 0x13	; 19
- 28e:	88 23       	and	r24, r24
- 290:	29 f0       	breq	.+10     	; 0x29c <garbage_check+0x48>
+	if((1<<PINC6) && PINC)
+ 2e4:	83 b3       	in	r24, 0x13	; 19
+ 2e6:	88 23       	and	r24, r24
+ 2e8:	69 f0       	breq	.+26     	; 0x304 <garbage_check+0x56>
 	{
-		uart_num(1);			//test values send 1 as 1 or "1"
- 292:	81 e0       	ldi	r24, 0x01	; 1
- 294:	0e 94 79 00 	call	0xf2	; 0xf2 <uart_num>
+		uart_string("GET /update?api_key=0TGZ9LBUZMJOHBXT&field6=");
+ 2ea:	84 e0       	ldi	r24, 0x04	; 4
+ 2ec:	91 e0       	ldi	r25, 0x01	; 1
+ 2ee:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
+		uart_char('1');			//test values send 1 as 1 or "1"
+ 2f2:	81 e3       	ldi	r24, 0x31	; 49
+ 2f4:	0e 94 60 00 	call	0xc0	; 0xc0 <uart_char>
+		uart_string("\r\n");
+ 2f8:	88 e6       	ldi	r24, 0x68	; 104
+ 2fa:	91 e0       	ldi	r25, 0x01	; 1
+ 2fc:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
 		PORTB &= ~(1<<PINB5);
- 298:	c5 98       	cbi	0x18, 5	; 24
- 29a:	04 c0       	rjmp	.+8      	; 0x2a4 <garbage_check+0x50>
+ 300:	c5 98       	cbi	0x18, 5	; 24
+ 302:	0c c0       	rjmp	.+24     	; 0x31c <garbage_check+0x6e>
 	}
 	else
 	{
-		uart_num(0);			//test values
- 29c:	80 e0       	ldi	r24, 0x00	; 0
- 29e:	0e 94 79 00 	call	0xf2	; 0xf2 <uart_num>
+		uart_string("GET /update?api_key=0TGZ9LBUZMJOHBXT&field6=");
+ 304:	84 e0       	ldi	r24, 0x04	; 4
+ 306:	91 e0       	ldi	r25, 0x01	; 1
+ 308:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
+		uart_char('0');			//test values
+ 30c:	80 e3       	ldi	r24, 0x30	; 48
+ 30e:	0e 94 60 00 	call	0xc0	; 0xc0 <uart_char>
+		uart_string("\r\n");
+ 312:	88 e6       	ldi	r24, 0x68	; 104
+ 314:	91 e0       	ldi	r25, 0x01	; 1
+ 316:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
 		PORTB |= (1<<PINB5);
- 2a2:	c5 9a       	sbi	0x18, 5	; 24
+ 31a:	c5 9a       	sbi	0x18, 5	; 24
+ 31c:	8f ef       	ldi	r24, 0xFF	; 255
+ 31e:	91 ee       	ldi	r25, 0xE1	; 225
+ 320:	24 e0       	ldi	r18, 0x04	; 4
+ 322:	81 50       	subi	r24, 0x01	; 1
+ 324:	90 40       	sbci	r25, 0x00	; 0
+ 326:	20 40       	sbci	r18, 0x00	; 0
+ 328:	e1 f7       	brne	.-8      	; 0x322 <garbage_check+0x74>
+ 32a:	00 c0       	rjmp	.+0      	; 0x32c <garbage_check+0x7e>
+ 32c:	00 00       	nop
 	}
-	uart_string("\r\n");
- 2a4:	88 e6       	ldi	r24, 0x68	; 104
- 2a6:	91 e0       	ldi	r25, 0x01	; 1
- 2a8:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
- 2ac:	87 ea       	ldi	r24, 0xA7	; 167
- 2ae:	91 e6       	ldi	r25, 0x61	; 97
- 2b0:	01 97       	sbiw	r24, 0x01	; 1
- 2b2:	f1 f7       	brne	.-4      	; 0x2b0 <garbage_check+0x5c>
- 2b4:	00 c0       	rjmp	.+0      	; 0x2b6 <garbage_check+0x62>
- 2b6:	00 00       	nop
 	_delay_ms(100);
 	uart_string("AT+CIPCLOSE\r\n");
- 2b8:	89 ec       	ldi	r24, 0xC9	; 201
- 2ba:	90 e0       	ldi	r25, 0x00	; 0
- 2bc:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
- 2c0:	9f eb       	ldi	r25, 0xBF	; 191
- 2c2:	26 ec       	ldi	r18, 0xC6	; 198
- 2c4:	8d e2       	ldi	r24, 0x2D	; 45
- 2c6:	91 50       	subi	r25, 0x01	; 1
- 2c8:	20 40       	sbci	r18, 0x00	; 0
- 2ca:	80 40       	sbci	r24, 0x00	; 0
- 2cc:	e1 f7       	brne	.-8      	; 0x2c6 <garbage_check+0x72>
- 2ce:	00 c0       	rjmp	.+0      	; 0x2d0 <garbage_check+0x7c>
- 2d0:	00 00       	nop
+ 32e:	89 ec       	ldi	r24, 0xC9	; 201
+ 330:	90 e0       	ldi	r25, 0x00	; 0
+ 332:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
+ 336:	3f ef       	ldi	r19, 0xFF	; 255
+ 338:	89 e5       	ldi	r24, 0x59	; 89
+ 33a:	92 e6       	ldi	r25, 0x62	; 98
+ 33c:	22 e0       	ldi	r18, 0x02	; 2
+ 33e:	31 50       	subi	r19, 0x01	; 1
+ 340:	80 40       	sbci	r24, 0x00	; 0
+ 342:	90 40       	sbci	r25, 0x00	; 0
+ 344:	20 40       	sbci	r18, 0x00	; 0
+ 346:	d9 f7       	brne	.-10     	; 0x33e <garbage_check+0x90>
+ 348:	00 c0       	rjmp	.+0      	; 0x34a <garbage_check+0x9c>
+ 34a:	00 00       	nop
 	_delay_ms(15000);
 	PORTB &= ~(1<<PINB0);
- 2d2:	c0 98       	cbi	0x18, 0	; 24
- 2d4:	08 95       	ret
+ 34c:	c0 98       	cbi	0x18, 0	; 24
+ 34e:	3f ef       	ldi	r19, 0xFF	; 255
+ 350:	83 e2       	ldi	r24, 0x23	; 35
+ 352:	94 ef       	ldi	r25, 0xF4	; 244
+ 354:	31 50       	subi	r19, 0x01	; 1
+ 356:	80 40       	sbci	r24, 0x00	; 0
+ 358:	90 40       	sbci	r25, 0x00	; 0
+ 35a:	e1 f7       	brne	.-8      	; 0x354 <garbage_check+0xa6>
+ 35c:	00 c0       	rjmp	.+0      	; 0x35e <garbage_check+0xb0>
+ 35e:	00 00       	nop
+ 360:	08 95       	ret
 
-000002d6 <main>:
+00000362 <main>:
+	_delay_ms(5000);
 }
 int main(void)
 {
 	/* Replace with your application code */
+	DDRB=0b11111111;
+ 362:	8f ef       	ldi	r24, 0xFF	; 255
+ 364:	87 bb       	out	0x17, r24	; 23
+	DDRC=0b11000000;
+ 366:	90 ec       	ldi	r25, 0xC0	; 192
+ 368:	94 bb       	out	0x14, r25	; 20
 	PORTB=0b11111111;
- 2d6:	8f ef       	ldi	r24, 0xFF	; 255
- 2d8:	88 bb       	out	0x18, r24	; 24
+ 36a:	88 bb       	out	0x18, r24	; 24
 	uart_init();
- 2da:	0e 94 57 00 	call	0xae	; 0xae <uart_init>
+ 36c:	0e 94 57 00 	call	0xae	; 0xae <uart_init>
 
 unsigned int adcdata,adcdata1;
 
  void adc_init()
  {
   ADCSRA=0X86;						//ADC enable, ADC interrupt enable, set prescaler to 64
- 2de:	86 e8       	ldi	r24, 0x86	; 134
- 2e0:	86 b9       	out	0x06, r24	; 6
+ 370:	86 e8       	ldi	r24, 0x86	; 134
+ 372:	86 b9       	out	0x06, r24	; 6
 	adc_init();
 	uart_string("AT+RST\r\n");
- 2e2:	81 e3       	ldi	r24, 0x31	; 49
- 2e4:	91 e0       	ldi	r25, 0x01	; 1
- 2e6:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
- 2ea:	2f e3       	ldi	r18, 0x3F	; 63
- 2ec:	82 e4       	ldi	r24, 0x42	; 66
- 2ee:	9f e0       	ldi	r25, 0x0F	; 15
- 2f0:	21 50       	subi	r18, 0x01	; 1
- 2f2:	80 40       	sbci	r24, 0x00	; 0
- 2f4:	90 40       	sbci	r25, 0x00	; 0
- 2f6:	e1 f7       	brne	.-8      	; 0x2f0 <main+0x1a>
- 2f8:	00 c0       	rjmp	.+0      	; 0x2fa <main+0x24>
- 2fa:	00 00       	nop
+ 374:	81 e3       	ldi	r24, 0x31	; 49
+ 376:	91 e0       	ldi	r25, 0x01	; 1
+ 378:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
+ 37c:	2f ef       	ldi	r18, 0xFF	; 255
+ 37e:	83 e2       	ldi	r24, 0x23	; 35
+ 380:	94 ef       	ldi	r25, 0xF4	; 244
+ 382:	21 50       	subi	r18, 0x01	; 1
+ 384:	80 40       	sbci	r24, 0x00	; 0
+ 386:	90 40       	sbci	r25, 0x00	; 0
+ 388:	e1 f7       	brne	.-8      	; 0x382 <main+0x20>
+ 38a:	00 c0       	rjmp	.+0      	; 0x38c <main+0x2a>
+ 38c:	00 00       	nop
 	_delay_ms(5000);
 	uart_string("ATE0\r\n");
- 2fc:	8a e3       	ldi	r24, 0x3A	; 58
- 2fe:	91 e0       	ldi	r25, 0x01	; 1
- 300:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
+ 38e:	8a e3       	ldi	r24, 0x3A	; 58
+ 390:	91 e0       	ldi	r25, 0x01	; 1
+ 392:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
 	uart_string("AT+CWMODE=3\r\n");
- 304:	81 e4       	ldi	r24, 0x41	; 65
- 306:	91 e0       	ldi	r25, 0x01	; 1
- 308:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
- 30c:	87 ea       	ldi	r24, 0xA7	; 167
- 30e:	91 e6       	ldi	r25, 0x61	; 97
- 310:	01 97       	sbiw	r24, 0x01	; 1
- 312:	f1 f7       	brne	.-4      	; 0x310 <main+0x3a>
- 314:	00 c0       	rjmp	.+0      	; 0x316 <main+0x40>
- 316:	00 00       	nop
+ 396:	81 e4       	ldi	r24, 0x41	; 65
+ 398:	91 e0       	ldi	r25, 0x01	; 1
+ 39a:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
+ 39e:	2f ef       	ldi	r18, 0xFF	; 255
+ 3a0:	81 ee       	ldi	r24, 0xE1	; 225
+ 3a2:	94 e0       	ldi	r25, 0x04	; 4
+ 3a4:	21 50       	subi	r18, 0x01	; 1
+ 3a6:	80 40       	sbci	r24, 0x00	; 0
+ 3a8:	90 40       	sbci	r25, 0x00	; 0
+ 3aa:	e1 f7       	brne	.-8      	; 0x3a4 <main+0x42>
+ 3ac:	00 c0       	rjmp	.+0      	; 0x3ae <main+0x4c>
+ 3ae:	00 00       	nop
 	_delay_ms(100);
 	uart_string("AT+CWJAP=\"DDT\",\"abcd1234\"\r\n");
- 318:	8f e4       	ldi	r24, 0x4F	; 79
- 31a:	91 e0       	ldi	r25, 0x01	; 1
- 31c:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
- 320:	9f e3       	ldi	r25, 0x3F	; 63
- 322:	22 e4       	ldi	r18, 0x42	; 66
- 324:	8f e0       	ldi	r24, 0x0F	; 15
- 326:	91 50       	subi	r25, 0x01	; 1
- 328:	20 40       	sbci	r18, 0x00	; 0
- 32a:	80 40       	sbci	r24, 0x00	; 0
- 32c:	e1 f7       	brne	.-8      	; 0x326 <main+0x50>
- 32e:	00 c0       	rjmp	.+0      	; 0x330 <main+0x5a>
- 330:	00 00       	nop
+ 3b0:	8f e4       	ldi	r24, 0x4F	; 79
+ 3b2:	91 e0       	ldi	r25, 0x01	; 1
+ 3b4:	0e 94 64 00 	call	0xc8	; 0xc8 <uart_string>
+ 3b8:	2f ef       	ldi	r18, 0xFF	; 255
+ 3ba:	83 e2       	ldi	r24, 0x23	; 35
+ 3bc:	94 ef       	ldi	r25, 0xF4	; 244
+ 3be:	21 50       	subi	r18, 0x01	; 1
+ 3c0:	80 40       	sbci	r24, 0x00	; 0
+ 3c2:	90 40       	sbci	r25, 0x00	; 0
+ 3c4:	e1 f7       	brne	.-8      	; 0x3be <main+0x5c>
+ 3c6:	00 c0       	rjmp	.+0      	; 0x3c8 <main+0x66>
+ 3c8:	00 00       	nop
 	_delay_ms(5000);
 	PORTB=0b00000000;
- 332:	18 ba       	out	0x18, r1	; 24
+ 3ca:	18 ba       	out	0x18, r1	; 24
+ 3cc:	2f ef       	ldi	r18, 0xFF	; 255
+ 3ce:	87 ea       	ldi	r24, 0xA7	; 167
+ 3d0:	91 e6       	ldi	r25, 0x61	; 97
+ 3d2:	21 50       	subi	r18, 0x01	; 1
+ 3d4:	80 40       	sbci	r24, 0x00	; 0
+ 3d6:	90 40       	sbci	r25, 0x00	; 0
+ 3d8:	e1 f7       	brne	.-8      	; 0x3d2 <main+0x70>
+ 3da:	00 c0       	rjmp	.+0      	; 0x3dc <main+0x7a>
+ 3dc:	00 00       	nop
+	_delay_ms(2000);
     while (1) 
     {
 		ldr_check();
- 334:	0e 94 a6 00 	call	0x14c	; 0x14c <ldr_check>
+ 3de:	0e 94 a9 00 	call	0x152	; 0x152 <ldr_check>
 		fire_check();
- 338:	0e 94 e9 00 	call	0x1d2	; 0x1d2 <fire_check>
+ 3e2:	0e 94 fd 00 	call	0x1fa	; 0x1fa <fire_check>
 		garbage_check();
- 33c:	0e 94 2a 01 	call	0x254	; 0x254 <garbage_check>
- 340:	f9 cf       	rjmp	.-14     	; 0x334 <main+0x5e>
+ 3e6:	0e 94 57 01 	call	0x2ae	; 0x2ae <garbage_check>
+ 3ea:	f9 cf       	rjmp	.-14     	; 0x3de <main+0x7c>
 
-00000342 <__divmodhi4>:
- 342:	97 fb       	bst	r25, 7
- 344:	07 2e       	mov	r0, r23
- 346:	16 f4       	brtc	.+4      	; 0x34c <__divmodhi4+0xa>
- 348:	00 94       	com	r0
- 34a:	07 d0       	rcall	.+14     	; 0x35a <__divmodhi4_neg1>
- 34c:	77 fd       	sbrc	r23, 7
- 34e:	09 d0       	rcall	.+18     	; 0x362 <__divmodhi4_neg2>
- 350:	0e 94 b5 01 	call	0x36a	; 0x36a <__udivmodhi4>
- 354:	07 fc       	sbrc	r0, 7
- 356:	05 d0       	rcall	.+10     	; 0x362 <__divmodhi4_neg2>
- 358:	3e f4       	brtc	.+14     	; 0x368 <__divmodhi4_exit>
+000003ec <__divmodhi4>:
+ 3ec:	97 fb       	bst	r25, 7
+ 3ee:	07 2e       	mov	r0, r23
+ 3f0:	16 f4       	brtc	.+4      	; 0x3f6 <__divmodhi4+0xa>
+ 3f2:	00 94       	com	r0
+ 3f4:	07 d0       	rcall	.+14     	; 0x404 <__divmodhi4_neg1>
+ 3f6:	77 fd       	sbrc	r23, 7
+ 3f8:	09 d0       	rcall	.+18     	; 0x40c <__divmodhi4_neg2>
+ 3fa:	0e 94 0a 02 	call	0x414	; 0x414 <__udivmodhi4>
+ 3fe:	07 fc       	sbrc	r0, 7
+ 400:	05 d0       	rcall	.+10     	; 0x40c <__divmodhi4_neg2>
+ 402:	3e f4       	brtc	.+14     	; 0x412 <__divmodhi4_exit>
 
-0000035a <__divmodhi4_neg1>:
- 35a:	90 95       	com	r25
- 35c:	81 95       	neg	r24
- 35e:	9f 4f       	sbci	r25, 0xFF	; 255
- 360:	08 95       	ret
+00000404 <__divmodhi4_neg1>:
+ 404:	90 95       	com	r25
+ 406:	81 95       	neg	r24
+ 408:	9f 4f       	sbci	r25, 0xFF	; 255
+ 40a:	08 95       	ret
 
-00000362 <__divmodhi4_neg2>:
- 362:	70 95       	com	r23
- 364:	61 95       	neg	r22
- 366:	7f 4f       	sbci	r23, 0xFF	; 255
+0000040c <__divmodhi4_neg2>:
+ 40c:	70 95       	com	r23
+ 40e:	61 95       	neg	r22
+ 410:	7f 4f       	sbci	r23, 0xFF	; 255
 
-00000368 <__divmodhi4_exit>:
- 368:	08 95       	ret
+00000412 <__divmodhi4_exit>:
+ 412:	08 95       	ret
 
-0000036a <__udivmodhi4>:
- 36a:	aa 1b       	sub	r26, r26
- 36c:	bb 1b       	sub	r27, r27
- 36e:	51 e1       	ldi	r21, 0x11	; 17
- 370:	07 c0       	rjmp	.+14     	; 0x380 <__udivmodhi4_ep>
+00000414 <__udivmodhi4>:
+ 414:	aa 1b       	sub	r26, r26
+ 416:	bb 1b       	sub	r27, r27
+ 418:	51 e1       	ldi	r21, 0x11	; 17
+ 41a:	07 c0       	rjmp	.+14     	; 0x42a <__udivmodhi4_ep>
 
-00000372 <__udivmodhi4_loop>:
- 372:	aa 1f       	adc	r26, r26
- 374:	bb 1f       	adc	r27, r27
- 376:	a6 17       	cp	r26, r22
- 378:	b7 07       	cpc	r27, r23
- 37a:	10 f0       	brcs	.+4      	; 0x380 <__udivmodhi4_ep>
- 37c:	a6 1b       	sub	r26, r22
- 37e:	b7 0b       	sbc	r27, r23
+0000041c <__udivmodhi4_loop>:
+ 41c:	aa 1f       	adc	r26, r26
+ 41e:	bb 1f       	adc	r27, r27
+ 420:	a6 17       	cp	r26, r22
+ 422:	b7 07       	cpc	r27, r23
+ 424:	10 f0       	brcs	.+4      	; 0x42a <__udivmodhi4_ep>
+ 426:	a6 1b       	sub	r26, r22
+ 428:	b7 0b       	sbc	r27, r23
 
-00000380 <__udivmodhi4_ep>:
- 380:	88 1f       	adc	r24, r24
- 382:	99 1f       	adc	r25, r25
- 384:	5a 95       	dec	r21
- 386:	a9 f7       	brne	.-22     	; 0x372 <__udivmodhi4_loop>
- 388:	80 95       	com	r24
- 38a:	90 95       	com	r25
- 38c:	bc 01       	movw	r22, r24
- 38e:	cd 01       	movw	r24, r26
- 390:	08 95       	ret
+0000042a <__udivmodhi4_ep>:
+ 42a:	88 1f       	adc	r24, r24
+ 42c:	99 1f       	adc	r25, r25
+ 42e:	5a 95       	dec	r21
+ 430:	a9 f7       	brne	.-22     	; 0x41c <__udivmodhi4_loop>
+ 432:	80 95       	com	r24
+ 434:	90 95       	com	r25
+ 436:	bc 01       	movw	r22, r24
+ 438:	cd 01       	movw	r24, r26
+ 43a:	08 95       	ret
 
-00000392 <_exit>:
- 392:	f8 94       	cli
+0000043c <_exit>:
+ 43c:	f8 94       	cli
 
-00000394 <__stop_program>:
- 394:	ff cf       	rjmp	.-2      	; 0x394 <__stop_program>
+0000043e <__stop_program>:
+ 43e:	ff cf       	rjmp	.-2      	; 0x43e <__stop_program>
