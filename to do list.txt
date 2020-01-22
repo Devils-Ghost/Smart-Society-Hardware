@@ -1,0 +1,5 @@
+1] ddr functions
+2] porta vs adc
+3] interrupt
+4] debug for simultaneous working on port
+5] create model(compartment for sensors)

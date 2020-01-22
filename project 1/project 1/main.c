@@ -43,7 +43,7 @@ void fire_check()
 	_delay_ms(2000);
 	uart_string("AT+CIPSEND=51\r\n");
 	_delay_ms(100);
-	if((1<<PINC7) && PINC)
+	if((1<<PINC7) & PINC)
 	{
 		uart_string("GET /update?api_key=0TGZ9LBUZMJOHBXT&field2=");
 		uart_char('1');			//test values send 1 as 1 or "1"
@@ -70,7 +70,7 @@ void garbage_check()
 	_delay_ms(2000);
 	uart_string("AT+CIPSEND=51\r\n");
 	_delay_ms(100);
-	if((1<<PINC6) && PINC)
+	if((1<<PINC6) & PINC)
 	{
 		uart_string("GET /update?api_key=0TGZ9LBUZMJOHBXT&field6=");
 		uart_char('1');			//test values send 1 as 1 or "1"
@@ -93,8 +93,10 @@ void garbage_check()
 int main(void)
 {
 	/* Replace with your application code */
+	//DDRA=(1<<PINA6);
 	DDRB=0b11111111;
-	DDRC=0b11000000;
+	DDRC=0b00000000;
+	PORTC=0b11111111;
 	PORTB=0b11111111;
 	uart_init();
 	adc_init();
@@ -109,9 +111,9 @@ int main(void)
 	_delay_ms(2000);
     while (1) 
     {
-		ldr_check();
+		//ldr_check();
 		fire_check();
-		garbage_check();
+		//garbage_check();
     }
 }
 
