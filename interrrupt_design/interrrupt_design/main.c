@@ -70,14 +70,14 @@ void moisture_check()	//field 4,PINB1
 {
 	//IoT module
 	PORTB |= 1<<PINB0;
-	uart_string("AT+CIPSTART=\"TCP\",\"api.thingspeak.com\",80\r\n");
+	uart_string("AT+CIPSTART=\"TCP\",\"localhost:8080/field\",80\r\n");
 	_delay_ms(2000);
 	uart_string("AT+CIPSEND=51\r\n");
 	_delay_ms(100);
 	//data send
 	if((1<<PINC6) & PINC)
 	{
-		uart_string("GET /update?api_key=0TGZ9LBUZMJOHBXT&field4=");
+		uart_string("GET /moisture/");
 		uart_char('1');			//test values send 1 as 1 or "1"
 		uart_string("\r\n");
 		PORTB &= ~(1<<PINB1);
@@ -159,7 +159,7 @@ ISR(INT0_vect)			//fire routine(field 2,PINB6)
 	PORTA |= (1<<PINA7);	//buzzer on
 	
 	//IoT module
-	uart_string("AT+CIPCLOSE\r\n");
+	uart_string("\rAT+CIPCLOSE\r\n");
 	PORTB |= 1<<PINB0;
 	uart_string("AT+CIPSTART=\"TCP\",\"api.thingspeak.com\",80\r\n");
 	_delay_ms(2000);
@@ -190,7 +190,7 @@ ISR(INT0_vect)			//fire routine(field 2,PINB6)
 ISR(INT1_vect)			//water level routine(field 3,PINB4)
 {
 	//IoT module
-	uart_string("AT+CIPCLOSE\r\n");
+	uart_string("\rAT+CIPCLOSE\r\n");
 	PORTB |= 1<<PINB0;
 	uart_string("AT+CIPSTART=\"TCP\",\"api.thingspeak.com\",80\r\n");
 	_delay_ms(2000);
@@ -221,7 +221,7 @@ ISR(INT1_vect)			//water level routine(field 3,PINB4)
 ISR(INT2_vect)			//house entry routine(field 5,PINB3)
 {
 	//IOT module
-	uart_string("AT+CIPCLOSE\r\n");
+	uart_string("\rAT+CIPCLOSE\r\n");
 	PORTB |= 1<<PINB0;
 	uart_string("AT+CIPSTART=\"TCP\",\"api.thingspeak.com\",80\r\n");
 	_delay_ms(2000);

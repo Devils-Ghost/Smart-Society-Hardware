@@ -47,10 +47,10 @@ unsigned char uart_read()
 		while((UCSRA & 0b10000000)==0);
 	return UDR;
 }
- 
-void uart_delay(unsigned int delaytime)
-{
-	_delay_ms(100);
-}
+ void uart_delay(unsigned int delaytime)
+ {
+	 _delay_ms(100);
+ }
+
 
 #endif 
