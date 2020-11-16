@@ -160,6 +160,7 @@ int main(void)
 		putStr(arr);
 		_delay_ms(100);*/
 		//unit test end
+		
 		//main start
 		ldr_check();
 		if(PIND & (1<<PIND2)) 

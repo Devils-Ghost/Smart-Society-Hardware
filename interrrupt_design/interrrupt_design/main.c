@@ -11,89 +11,91 @@
 #include "uart.h"
 #include "adc.h"
 
-void ldr_check()		//field 1,PINB7
+unsigned char get_ldr()   //pinc6 pinb7 field1
 {
-	unsigned char digital;
-	digital=getdata(0);
+	unsigned char ret_val;
 	PORTB |= 1<<PINB0;
-	uart_string("AT+CIPSTART=\"TCP\",\"api.thingspeak.com\",80\r\n");
-	_delay_ms(2000);
-	uart_string("AT+CIPSEND=51\r\n");
-	_delay_ms(100);
-	//data send
-	uart_string("GET /update?api_key=0TGZ9LBUZMJOHBXT&field1=");
-	uart_num(digital);
-	uart_string("\r\n");
-	if(digital<100)
+	if((1<<PINC6) & PINC)
 	{
-		PORTB |= 1<<PINB7;
+		ret_val='1';
+		PORTB |= (1<<PINB7);
 	}
 	else
 	{
+		ret_val='0';
 		PORTB &= ~(1<<PINB7);
 	}
-	_delay_ms(100);
-	uart_string("AT+CIPCLOSE\r\n");
-	_delay_ms(15000);
 	PORTB &= ~(1<<PINB0);
-	_delay_ms(1000);
+	return ret_val;
 }
-void garbage_check()	//field 6,PINB5
+unsigned char get_fire() //pind2 pinb6 field2
 {
-	PORTB |= 1<<PINB0;
-	uart_string("AT+CIPSTART=\"TCP\",\"api.thingspeak.com\",80\r\n");
-	_delay_ms(2000);
-	uart_string("AT+CIPSEND=51\r\n");
-	_delay_ms(100);
-	//data send
-	if((1<<PINC6) & PINC)
+	unsigned char ret_val='0';
+	if(PIND & (1<<PIND2))
 	{
-		uart_string("GET /update?api_key=0TGZ9LBUZMJOHBXT&field6=");
-		uart_char('1');			//test values send 1 as 1 or "1"
-		uart_string("\r\n");
+		PORTB |= 1<<PINB0;
+		ret_val='1';
+		PORTB &= ~(1<<PINB6);
+		PORTB &= ~(1<<PINB0);
+	}	//check if interrupt values back to normal
+	return ret_val;
+}
+unsigned char get_water_level() //pind3 pinb4 field3
+{
+	unsigned char ret_val='1';
+	if(~(PIND & (1<<PIND3)))
+	{
+		PORTB |= 1<<PINB0;
+		ret_val='0';
+		PORTB &= ~(1<<PINB4);
+		PORTB &= ~(1<<PINB0);
+	}	//check if interrupt values back to normal PIN D3
+	return ret_val;
+}
+unsigned char get_moisture() //pinc5 pinb1 field4
+{
+	unsigned char ret_val;
+	PORTB |= 1<<PINB0;
+	if((1<<PINC5) & PINC)
+	{
+		ret_val='1';
+		PORTB |= (1<<PINB1);
+	}
+	else
+	{
+		ret_val='0';
+		PORTB &= ~(1<<PINB1);
+	}
+	PORTB &= ~(1<<PINB0);
+	return ret_val;
+}
+unsigned char get_burglar() //pinb2 pinb3 field5
+{
+	unsigned char ret_val='0';
+	if(PINB & (1<<PINB2))
+	{
+		PORTB |= 1<<PINB0;
+		ret_val='1';
+		PORTB &= ~(1<<PINB3);
+		PORTB &= ~(1<<PINB0);
+	}	//check if interrupt values back to normal B2
+	return ret_val;
+}
+unsigned char get_garbage() //pinc7 binb5 field6
+{
+	unsigned char ret_val;
+	if((1<<PINC7) & PINC)
+	{
+		ret_val='1';
 		PORTB &= ~(1<<PINB5);
 	}
 	else
 	{
-		uart_string("GET /update?api_key=0TGZ9LBUZMJOHBXT&field6=");
-		uart_char('0');			//test values
-		uart_string("\r\n");
+		ret_val='0';
 		PORTB |= (1<<PINB5);
 	}
-	_delay_ms(100);
-	uart_string("AT+CIPCLOSE\r\n");
-	_delay_ms(15000);
 	PORTB &= ~(1<<PINB0);
-	_delay_ms(1000);
-}
-void moisture_check()	//field 4,PINB1
-{
-	//IoT module
-	PORTB |= 1<<PINB0;
-	uart_string("AT+CIPSTART=\"TCP\",\"localhost:8080/field\",80\r\n");
-	_delay_ms(2000);
-	uart_string("AT+CIPSEND=51\r\n");
-	_delay_ms(100);
-	//data send
-	if((1<<PINC6) & PINC)
-	{
-		uart_string("GET /moisture/");
-		uart_char('1');			//test values send 1 as 1 or "1"
-		uart_string("\r\n");
-		PORTB &= ~(1<<PINB1);
-	}
-	else
-	{
-		uart_string("GET /update?api_key=0TGZ9LBUZMJOHBXT&field4=");
-		uart_char('0');			//test values
-		uart_string("\r\n");
-		PORTB |= (1<<PINB1);
-	}
-	_delay_ms(100);
-	uart_string("AT+CIPCLOSE\r\n");
-	_delay_ms(15000);
-	PORTB &= ~(1<<PINB0);
-	_delay_ms(1000);
+	return ret_val;
 }
 int main(void)
 {
@@ -146,12 +148,33 @@ int main(void)
     /* Replace with your application code */
     while (1) 
     {
-		ldr_check();
-		if(PIND & (1<<PIND2)) {PORTA &= ~(1<<PINA7); PORTB &= ~(1<<PINB7); }	//check if interrupt values back to normal
-		garbage_check();
-		if(PIND & (1<<PIND2)) {PORTA &= ~(1<<PINA7); PORTB &= ~(1<<PINB7); }	//check if interrupt values back to normal
-		moisture_check();
-		if(PIND & (1<<PIND2)) {PORTA &= ~(1<<PINA7); PORTB &= ~(1<<PINB7); }	//check if interrupt values back to normal
+		unsigned char ldr_val=get_ldr();
+		unsigned char fire_val=get_fire();
+		unsigned char water_level_val=get_water_level();
+		unsigned char moisture_val=get_moisture();
+		unsigned char burglar_val=get_burglar();
+		unsigned char garbage_val=get_garbage();
+		uart_string("AT+CIPSTART=\"TCP\",\"api.thingspeak.com\",80\r\n");
+		_delay_ms(2000);
+		uart_string("AT+CIPSEND=96\r\n");
+		_delay_ms(100);
+		//data send
+		uart_string("GET /update?api_key=0TGZ9LBUZMJOHBXT&field1=");
+		uart_char(ldr_val);
+		uart_string("&field2=");
+		uart_char(fire_val);
+		uart_string("&field3=");
+		uart_char(water_level_val);
+		uart_string("&field4=");
+		uart_char(moisture_val);
+		uart_string("&field5=");
+		uart_char(burglar_val);
+		uart_string("&field6=");
+		uart_char(garbage_val);
+		uart_string("\r\n");
+		_delay_ms(100);
+		uart_string("AT+CIPCLOSE\r\n");
+		_delay_ms(15000);
     }
 }
 ISR(INT0_vect)			//fire routine(field 2,PINB6)

@@ -3,55 +3,55 @@ interrrupt_design.elf:     file format elf32-avr
 
 Sections:
 Idx Name          Size      VMA       LMA       File off  Algn
-  0 .text         000000b2  00000000  00000000  00000054  2**1
+  0 .text         000005e0  00000000  00000000  00000074  2**1
                   CONTENTS, ALLOC, LOAD, READONLY, CODE
-  1 .data         00000000  00800060  00800060  00000106  2**0
+  1 .data         0000015e  00800060  000005e0  00000654  2**0
                   CONTENTS, ALLOC, LOAD, DATA
-  2 .comment      00000030  00000000  00000000  00000106  2**0
+  2 .comment      00000030  00000000  00000000  000007b2  2**0
                   CONTENTS, READONLY
-  3 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  00000138  2**2
+  3 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  000007e4  2**2
                   CONTENTS, READONLY
-  4 .debug_aranges 00000060  00000000  00000000  00000174  2**0
+  4 .debug_aranges 000000a8  00000000  00000000  00000820  2**0
                   CONTENTS, READONLY, DEBUGGING
-  5 .debug_info   0000091d  00000000  00000000  000001d4  2**0
+  5 .debug_info   00001521  00000000  00000000  000008c8  2**0
                   CONTENTS, READONLY, DEBUGGING
-  6 .debug_abbrev 000006f9  00000000  00000000  00000af1  2**0
+  6 .debug_abbrev 0000077b  00000000  00000000  00001de9  2**0
                   CONTENTS, READONLY, DEBUGGING
-  7 .debug_line   000002c0  00000000  00000000  000011ea  2**0
+  7 .debug_line   000007b6  00000000  00000000  00002564  2**0
                   CONTENTS, READONLY, DEBUGGING
-  8 .debug_frame  000000bc  00000000  00000000  000014ac  2**2
+  8 .debug_frame  00000224  00000000  00000000  00002d1c  2**2
                   CONTENTS, READONLY, DEBUGGING
-  9 .debug_str    000003a6  00000000  00000000  00001568  2**0
+  9 .debug_str    0000045c  00000000  00000000  00002f40  2**0
                   CONTENTS, READONLY, DEBUGGING
- 10 .debug_loc    0000036a  00000000  00000000  0000190e  2**0
+ 10 .debug_loc    00000d54  00000000  00000000  0000339c  2**0
                   CONTENTS, READONLY, DEBUGGING
- 11 .debug_ranges 00000050  00000000  00000000  00001c78  2**0
+ 11 .debug_ranges 00000098  00000000  00000000  000040f0  2**0
                   CONTENTS, READONLY, DEBUGGING
 
 Disassembly of section .text:
 
 00000000 <__vectors>:
    0:	0c 94 2a 00 	jmp	0x54	; 0x54 <__ctors_end>
-   4:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
-   8:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
-   c:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
-  10:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
-  14:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
-  18:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
-  1c:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
-  20:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
-  24:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
-  28:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
-  2c:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
-  30:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
-  34:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
-  38:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
-  3c:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
-  40:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
-  44:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
-  48:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
-  4c:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
-  50:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
+   4:	0c 94 73 01 	jmp	0x2e6	; 0x2e6 <__vector_1>
+   8:	0c 94 f2 01 	jmp	0x3e4	; 0x3e4 <__vector_2>
+   c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  10:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  14:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  18:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  1c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  20:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  24:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  28:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  2c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  30:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  34:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  38:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  3c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  40:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  44:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  48:	0c 94 70 02 	jmp	0x4e0	; 0x4e0 <__vector_18>
+  4c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  50:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
 
 00000054 <__ctors_end>:
   54:	11 24       	eor	r1, r1
@@ -61,77 +61,1035 @@ Disassembly of section .text:
   5c:	de bf       	out	0x3e, r29	; 62
   5e:	cd bf       	out	0x3d, r28	; 61
 
-00000060 <__do_clear_bss>:
-  60:	20 e0       	ldi	r18, 0x00	; 0
+00000060 <__do_copy_data>:
+  60:	11 e0       	ldi	r17, 0x01	; 1
   62:	a0 e6       	ldi	r26, 0x60	; 96
   64:	b0 e0       	ldi	r27, 0x00	; 0
-  66:	01 c0       	rjmp	.+2      	; 0x6a <.do_clear_bss_start>
+  66:	e0 ee       	ldi	r30, 0xE0	; 224
+  68:	f5 e0       	ldi	r31, 0x05	; 5
+  6a:	02 c0       	rjmp	.+4      	; 0x70 <__do_copy_data+0x10>
+  6c:	05 90       	lpm	r0, Z+
+  6e:	0d 92       	st	X+, r0
+  70:	ae 3b       	cpi	r26, 0xBE	; 190
+  72:	b1 07       	cpc	r27, r17
+  74:	d9 f7       	brne	.-10     	; 0x6c <__do_copy_data+0xc>
 
-00000068 <.do_clear_bss_loop>:
-  68:	1d 92       	st	X+, r1
+00000076 <__do_clear_bss>:
+  76:	21 e0       	ldi	r18, 0x01	; 1
+  78:	ae eb       	ldi	r26, 0xBE	; 190
+  7a:	b1 e0       	ldi	r27, 0x01	; 1
+  7c:	01 c0       	rjmp	.+2      	; 0x80 <.do_clear_bss_start>
 
-0000006a <.do_clear_bss_start>:
-  6a:	a0 36       	cpi	r26, 0x60	; 96
-  6c:	b2 07       	cpc	r27, r18
-  6e:	e1 f7       	brne	.-8      	; 0x68 <.do_clear_bss_loop>
-  70:	0e 94 3e 00 	call	0x7c	; 0x7c <main>
-  74:	0c 94 57 00 	jmp	0xae	; 0xae <_exit>
+0000007e <.do_clear_bss_loop>:
+  7e:	1d 92       	st	X+, r1
 
-00000078 <__bad_interrupt>:
-  78:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
+00000080 <.do_clear_bss_start>:
+  80:	ae 3b       	cpi	r26, 0xBE	; 190
+  82:	b2 07       	cpc	r27, r18
+  84:	e1 f7       	brne	.-8      	; 0x7e <.do_clear_bss_loop>
+  86:	0e 94 a3 00 	call	0x146	; 0x146 <main>
+  8a:	0c 94 ee 02 	jmp	0x5dc	; 0x5dc <_exit>
 
-0000007c <main>:
-					/*MCUCR bit 4-0: INT1,INT1,INT0,INT0
-					  00-> low level trigger
-					  01-> trigger on both edges
-					  10-> trigger on falling edge
-					  11-> trigger on rising edge*/
-	MCUCSR= 0x40;	//for INT2(only edge triggered) MCUCSR bit 6
-  7c:	80 e4       	ldi	r24, 0x40	; 64
-  7e:	84 bf       	out	0x34, r24	; 52
-					/*0-> falling edge trigger
-					  1-> rising edge trigger*/
-	sei();			//interrupt enable
-  80:	78 94       	sei
-		garbage_check();
-		if(PIND & (1<<PIND2)) {PORTA &= ~(1<<PINA7); PORTB &= ~(1<<PINB7); }	//check if interrupt values back to normal
-		moisture_check();
-		if(PIND & (1<<PIND2)) {PORTA &= ~(1<<PINA7); PORTB &= ~(1<<PINB7); }	//check if interrupt values back to normal
-   */
-		PORTB = 0b10000000;
-  82:	80 e8       	ldi	r24, 0x80	; 128
-  84:	88 bb       	out	0x18, r24	; 24
+0000008e <__bad_interrupt>:
+  8e:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
+
+00000092 <uart_init>:
+    ADMUX=0X60;						//right align the ADC result
+    ADMUX|=chno;					//select the ADC channel
+    ADCSRA|=0X40;					//start ADC convertion
+    _delay_ms(1);					//give some time delay to complit the aDC convertion
+	return ADCH;
+  }
+  92:	1b b8       	out	0x0b, r1	; 11
+  94:	10 bc       	out	0x20, r1	; 32
+  96:	88 e0       	ldi	r24, 0x08	; 8
+  98:	89 b9       	out	0x09, r24	; 9
+  9a:	88 e1       	ldi	r24, 0x18	; 24
+  9c:	8a b9       	out	0x0a, r24	; 10
+  9e:	86 e8       	ldi	r24, 0x86	; 134
+  a0:	80 bd       	out	0x20, r24	; 32
+  a2:	08 95       	ret
+
+000000a4 <uart_char>:
+  a4:	5d 9b       	sbis	0x0b, 5	; 11
+  a6:	fe cf       	rjmp	.-4      	; 0xa4 <uart_char>
+  a8:	8c b9       	out	0x0c, r24	; 12
+  aa:	08 95       	ret
+
+000000ac <uart_string>:
+  ac:	cf 93       	push	r28
+  ae:	df 93       	push	r29
+  b0:	ec 01       	movw	r28, r24
+  b2:	88 81       	ld	r24, Y
+  b4:	88 23       	and	r24, r24
+  b6:	31 f0       	breq	.+12     	; 0xc4 <uart_string+0x18>
+  b8:	21 96       	adiw	r28, 0x01	; 1
+  ba:	0e 94 52 00 	call	0xa4	; 0xa4 <uart_char>
+  be:	89 91       	ld	r24, Y+
+  c0:	81 11       	cpse	r24, r1
+  c2:	fb cf       	rjmp	.-10     	; 0xba <uart_string+0xe>
+  c4:	2f ef       	ldi	r18, 0xFF	; 255
+  c6:	81 ee       	ldi	r24, 0xE1	; 225
+  c8:	94 e0       	ldi	r25, 0x04	; 4
+  ca:	21 50       	subi	r18, 0x01	; 1
+  cc:	80 40       	sbci	r24, 0x00	; 0
+  ce:	90 40       	sbci	r25, 0x00	; 0
+  d0:	e1 f7       	brne	.-8      	; 0xca <uart_string+0x1e>
+  d2:	00 c0       	rjmp	.+0      	; 0xd4 <uart_string+0x28>
+  d4:	00 00       	nop
+  d6:	df 91       	pop	r29
+  d8:	cf 91       	pop	r28
+  da:	08 95       	ret
+
+000000dc <get_ldr>:
+#include "adc.h"
+
+unsigned char get_ldr()   //pinc6 pinb7 field1
+{
+	unsigned char ret_val;
+	PORTB |= 1<<PINB0;
+  dc:	c0 9a       	sbi	0x18, 0	; 24
+	if((1<<PINC6) & PINC)
+  de:	9e 9b       	sbis	0x13, 6	; 19
+  e0:	03 c0       	rjmp	.+6      	; 0xe8 <get_ldr+0xc>
+	{
+		ret_val='1';
+		PORTB |= (1<<PINB7);
+  e2:	c7 9a       	sbi	0x18, 7	; 24
+{
+	unsigned char ret_val;
+	PORTB |= 1<<PINB0;
+	if((1<<PINC6) & PINC)
+	{
+		ret_val='1';
+  e4:	81 e3       	ldi	r24, 0x31	; 49
+  e6:	02 c0       	rjmp	.+4      	; 0xec <get_ldr+0x10>
+		PORTB |= (1<<PINB7);
+	}
+	else
+	{
+		ret_val='0';
+		PORTB &= ~(1<<PINB7);
+  e8:	c7 98       	cbi	0x18, 7	; 24
+		ret_val='1';
+		PORTB |= (1<<PINB7);
+	}
+	else
+	{
+		ret_val='0';
+  ea:	80 e3       	ldi	r24, 0x30	; 48
+		PORTB &= ~(1<<PINB7);
+	}
+	PORTB &= ~(1<<PINB0);
+  ec:	c0 98       	cbi	0x18, 0	; 24
+	return ret_val;
+}
+  ee:	08 95       	ret
+
+000000f0 <get_fire>:
+unsigned char get_fire() //pind2 pinb6 field2
+{
+	unsigned char ret_val='0';
+	if(PIND & (1<<PIND2))
+  f0:	82 9b       	sbis	0x10, 2	; 16
+  f2:	05 c0       	rjmp	.+10     	; 0xfe <get_fire+0xe>
+	{
+		PORTB |= 1<<PINB0;
+  f4:	c0 9a       	sbi	0x18, 0	; 24
+		ret_val='1';
+		PORTB &= ~(1<<PINB6);
+  f6:	c6 98       	cbi	0x18, 6	; 24
+		PORTB &= ~(1<<PINB0);
+  f8:	c0 98       	cbi	0x18, 0	; 24
+{
+	unsigned char ret_val='0';
+	if(PIND & (1<<PIND2))
+	{
+		PORTB |= 1<<PINB0;
+		ret_val='1';
+  fa:	81 e3       	ldi	r24, 0x31	; 49
+  fc:	08 95       	ret
+	PORTB &= ~(1<<PINB0);
+	return ret_val;
+}
+unsigned char get_fire() //pind2 pinb6 field2
+{
+	unsigned char ret_val='0';
+  fe:	80 e3       	ldi	r24, 0x30	; 48
+		ret_val='1';
+		PORTB &= ~(1<<PINB6);
+		PORTB &= ~(1<<PINB0);
+	}	//check if interrupt values back to normal
+	return ret_val;
+}
+ 100:	08 95       	ret
+
+00000102 <get_water_level>:
+unsigned char get_water_level() //pind3 pinb4 field3
+{
+	unsigned char ret_val='1';
+	if(~(PIND & (1<<PIND3)))
+ 102:	80 b3       	in	r24, 0x10	; 16
+	{
+		PORTB |= 1<<PINB0;
+ 104:	c0 9a       	sbi	0x18, 0	; 24
+		ret_val='0';
+		PORTB &= ~(1<<PINB4);
+ 106:	c4 98       	cbi	0x18, 4	; 24
+		PORTB &= ~(1<<PINB0);
+ 108:	c0 98       	cbi	0x18, 0	; 24
+	}	//check if interrupt values back to normal PIN D3
+	return ret_val;
+}
+ 10a:	80 e3       	ldi	r24, 0x30	; 48
+ 10c:	08 95       	ret
+
+0000010e <get_moisture>:
+unsigned char get_moisture() //pinc5 pinb1 field4
+{
+	unsigned char ret_val;
+	PORTB |= 1<<PINB0;
+ 10e:	c0 9a       	sbi	0x18, 0	; 24
+	if((1<<PINC5) & PINC)
+ 110:	9d 9b       	sbis	0x13, 5	; 19
+ 112:	03 c0       	rjmp	.+6      	; 0x11a <get_moisture+0xc>
+	{
+		ret_val='1';
+		PORTB |= (1<<PINB1);
+ 114:	c1 9a       	sbi	0x18, 1	; 24
+{
+	unsigned char ret_val;
+	PORTB |= 1<<PINB0;
+	if((1<<PINC5) & PINC)
+	{
+		ret_val='1';
+ 116:	81 e3       	ldi	r24, 0x31	; 49
+ 118:	02 c0       	rjmp	.+4      	; 0x11e <get_moisture+0x10>
+		PORTB |= (1<<PINB1);
+	}
+	else
+	{
+		ret_val='0';
+		PORTB &= ~(1<<PINB1);
+ 11a:	c1 98       	cbi	0x18, 1	; 24
+		ret_val='1';
+		PORTB |= (1<<PINB1);
+	}
+	else
+	{
+		ret_val='0';
+ 11c:	80 e3       	ldi	r24, 0x30	; 48
+		PORTB &= ~(1<<PINB1);
+	}
+	PORTB &= ~(1<<PINB0);
+ 11e:	c0 98       	cbi	0x18, 0	; 24
+	return ret_val;
+}
+ 120:	08 95       	ret
+
+00000122 <get_burglar>:
+unsigned char get_burglar() //pinb2 pinb3 field5
+{
+	unsigned char ret_val='0';
+	if(PINB & (1<<PINB2))
+ 122:	b2 9b       	sbis	0x16, 2	; 22
+ 124:	05 c0       	rjmp	.+10     	; 0x130 <get_burglar+0xe>
+	{
+		PORTB |= 1<<PINB0;
+ 126:	c0 9a       	sbi	0x18, 0	; 24
+		ret_val='1';
+		PORTB &= ~(1<<PINB3);
+ 128:	c3 98       	cbi	0x18, 3	; 24
+		PORTB &= ~(1<<PINB0);
+ 12a:	c0 98       	cbi	0x18, 0	; 24
+{
+	unsigned char ret_val='0';
+	if(PINB & (1<<PINB2))
+	{
+		PORTB |= 1<<PINB0;
+		ret_val='1';
+ 12c:	81 e3       	ldi	r24, 0x31	; 49
+ 12e:	08 95       	ret
+	PORTB &= ~(1<<PINB0);
+	return ret_val;
+}
+unsigned char get_burglar() //pinb2 pinb3 field5
+{
+	unsigned char ret_val='0';
+ 130:	80 e3       	ldi	r24, 0x30	; 48
+		ret_val='1';
+		PORTB &= ~(1<<PINB3);
+		PORTB &= ~(1<<PINB0);
+	}	//check if interrupt values back to normal B2
+	return ret_val;
+}
+ 132:	08 95       	ret
+
+00000134 <get_garbage>:
+unsigned char get_garbage() //pinc7 binb5 field6
+{
+	unsigned char ret_val;
+	if((1<<PINC7) & PINC)
+ 134:	9f 9b       	sbis	0x13, 7	; 19
+ 136:	03 c0       	rjmp	.+6      	; 0x13e <get_garbage+0xa>
+	{
+		ret_val='1';
+		PORTB &= ~(1<<PINB5);
+ 138:	c5 98       	cbi	0x18, 5	; 24
+unsigned char get_garbage() //pinc7 binb5 field6
+{
+	unsigned char ret_val;
+	if((1<<PINC7) & PINC)
+	{
+		ret_val='1';
+ 13a:	81 e3       	ldi	r24, 0x31	; 49
+ 13c:	02 c0       	rjmp	.+4      	; 0x142 <get_garbage+0xe>
+		PORTB &= ~(1<<PINB5);
+	}
+	else
+	{
+		ret_val='0';
+		PORTB |= (1<<PINB5);
+ 13e:	c5 9a       	sbi	0x18, 5	; 24
+		ret_val='1';
+		PORTB &= ~(1<<PINB5);
+	}
+	else
+	{
+		ret_val='0';
+ 140:	80 e3       	ldi	r24, 0x30	; 48
+		PORTB |= (1<<PINB5);
+	}
+	PORTB &= ~(1<<PINB0);
+ 142:	c0 98       	cbi	0x18, 0	; 24
+	return ret_val;
+}
+ 144:	08 95       	ret
+
+00000146 <main>:
+int main(void)
+{
+	DDRA = 0b10000000;		//buzzer
+ 146:	80 e8       	ldi	r24, 0x80	; 128
+ 148:	8a bb       	out	0x1a, r24	; 26
+	DDRB = 0b11111011;		/*B7-> for street lights
+ 14a:	8b ef       	ldi	r24, 0xFB	; 251
+ 14c:	87 bb       	out	0x17, r24	; 23
+							  B4-> for water level
+							  B3-> for burglar entry
+							  B2-> interrupt INT2 input
+							  B1-> for garden water
+							  B0-> IoT module in progress*/
+	DDRC=0b00000000;		//inputs
+ 14e:	14 ba       	out	0x14, r1	; 20
+	DDRD =0b00000000;		//interrupts
+ 150:	11 ba       	out	0x11, r1	; 17
+	PORTC=0b11111111;		//input pullup enable
+ 152:	cf ef       	ldi	r28, 0xFF	; 255
+ 154:	c5 bb       	out	0x15, r28	; 21
+	PORTD =0b11111111;		//input pullup enable
+ 156:	c2 bb       	out	0x12, r28	; 18
+	
+	//ESP setup
+	PORTB=0b11111111;
+ 158:	c8 bb       	out	0x18, r28	; 24
+	uart_init();
+ 15a:	0e 94 49 00 	call	0x92	; 0x92 <uart_init>
+
+unsigned int adcdata,adcdata1;
+
+ void adc_init()
+ {
+  ADCSRA=0X86;						//ADC enable, ADC interrupt enable, set prescaler to 64
+ 15e:	86 e8       	ldi	r24, 0x86	; 134
+ 160:	86 b9       	out	0x06, r24	; 6
+	adc_init();
+	uart_string("AT+RST\r\n");
+ 162:	80 e6       	ldi	r24, 0x60	; 96
+ 164:	90 e0       	ldi	r25, 0x00	; 0
+ 166:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
 	#else
 		//round up by default
 		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
 	#endif
 
 	__builtin_avr_delay_cycles(__ticks_dc);
-  86:	2f ef       	ldi	r18, 0xFF	; 255
-  88:	37 ea       	ldi	r19, 0xA7	; 167
-  8a:	91 e6       	ldi	r25, 0x61	; 97
-  8c:	21 50       	subi	r18, 0x01	; 1
-  8e:	30 40       	sbci	r19, 0x00	; 0
-  90:	90 40       	sbci	r25, 0x00	; 0
-  92:	e1 f7       	brne	.-8      	; 0x8c <main+0x10>
-  94:	00 c0       	rjmp	.+0      	; 0x96 <main+0x1a>
-  96:	00 00       	nop
+ 16a:	2f ef       	ldi	r18, 0xFF	; 255
+ 16c:	33 e2       	ldi	r19, 0x23	; 35
+ 16e:	84 ef       	ldi	r24, 0xF4	; 244
+ 170:	21 50       	subi	r18, 0x01	; 1
+ 172:	30 40       	sbci	r19, 0x00	; 0
+ 174:	80 40       	sbci	r24, 0x00	; 0
+ 176:	e1 f7       	brne	.-8      	; 0x170 <main+0x2a>
+ 178:	00 c0       	rjmp	.+0      	; 0x17a <main+0x34>
+ 17a:	00 00       	nop
+	_delay_ms(5000);
+	uart_string("ATE0\r\n");
+ 17c:	89 e6       	ldi	r24, 0x69	; 105
+ 17e:	90 e0       	ldi	r25, 0x00	; 0
+ 180:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+	uart_string("AT+CWMODE=3\r\n");
+ 184:	80 e7       	ldi	r24, 0x70	; 112
+ 186:	90 e0       	ldi	r25, 0x00	; 0
+ 188:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+ 18c:	9f ef       	ldi	r25, 0xFF	; 255
+ 18e:	21 ee       	ldi	r18, 0xE1	; 225
+ 190:	34 e0       	ldi	r19, 0x04	; 4
+ 192:	91 50       	subi	r25, 0x01	; 1
+ 194:	20 40       	sbci	r18, 0x00	; 0
+ 196:	30 40       	sbci	r19, 0x00	; 0
+ 198:	e1 f7       	brne	.-8      	; 0x192 <main+0x4c>
+ 19a:	00 c0       	rjmp	.+0      	; 0x19c <main+0x56>
+ 19c:	00 00       	nop
+	_delay_ms(100);
+	uart_string("AT+CWJAP=\"DDT\",\"Rand no@20\"\r\n");
+ 19e:	8e e7       	ldi	r24, 0x7E	; 126
+ 1a0:	90 e0       	ldi	r25, 0x00	; 0
+ 1a2:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+ 1a6:	8f ef       	ldi	r24, 0xFF	; 255
+ 1a8:	93 e2       	ldi	r25, 0x23	; 35
+ 1aa:	24 ef       	ldi	r18, 0xF4	; 244
+ 1ac:	81 50       	subi	r24, 0x01	; 1
+ 1ae:	90 40       	sbci	r25, 0x00	; 0
+ 1b0:	20 40       	sbci	r18, 0x00	; 0
+ 1b2:	e1 f7       	brne	.-8      	; 0x1ac <main+0x66>
+ 1b4:	00 c0       	rjmp	.+0      	; 0x1b6 <main+0x70>
+ 1b6:	00 00       	nop
+	_delay_ms(5000);
+	PORTB=0b00000100;
+ 1b8:	84 e0       	ldi	r24, 0x04	; 4
+ 1ba:	88 bb       	out	0x18, r24	; 24
+ 1bc:	3f ef       	ldi	r19, 0xFF	; 255
+ 1be:	97 ea       	ldi	r25, 0xA7	; 167
+ 1c0:	21 e6       	ldi	r18, 0x61	; 97
+ 1c2:	31 50       	subi	r19, 0x01	; 1
+ 1c4:	90 40       	sbci	r25, 0x00	; 0
+ 1c6:	20 40       	sbci	r18, 0x00	; 0
+ 1c8:	e1 f7       	brne	.-8      	; 0x1c2 <main+0x7c>
+ 1ca:	00 c0       	rjmp	.+0      	; 0x1cc <main+0x86>
+ 1cc:	00 00       	nop
+	_delay_ms(2000);
+	
+	//interrupt setup
+	PORTB = 0b11111111;
+ 1ce:	c8 bb       	out	0x18, r28	; 24
+ 1d0:	3f ef       	ldi	r19, 0xFF	; 255
+ 1d2:	93 ed       	ldi	r25, 0xD3	; 211
+ 1d4:	20 e3       	ldi	r18, 0x30	; 48
+ 1d6:	31 50       	subi	r19, 0x01	; 1
+ 1d8:	90 40       	sbci	r25, 0x00	; 0
+ 1da:	20 40       	sbci	r18, 0x00	; 0
+ 1dc:	e1 f7       	brne	.-8      	; 0x1d6 <main+0x90>
+ 1de:	00 c0       	rjmp	.+0      	; 0x1e0 <main+0x9a>
+ 1e0:	00 00       	nop
+	_delay_ms(1000);
+	PORTB = 0b00000100;		//pull up on B2 switched on
+ 1e2:	88 bb       	out	0x18, r24	; 24
+	GICR |= (1<<INT0);
+ 1e4:	8b b7       	in	r24, 0x3b	; 59
+ 1e6:	80 64       	ori	r24, 0x40	; 64
+ 1e8:	8b bf       	out	0x3b, r24	; 59
+	GICR |= (1<<INT1);
+ 1ea:	8b b7       	in	r24, 0x3b	; 59
+ 1ec:	80 68       	ori	r24, 0x80	; 128
+ 1ee:	8b bf       	out	0x3b, r24	; 59
+	GICR |= (1<<INT2);
+ 1f0:	8b b7       	in	r24, 0x3b	; 59
+ 1f2:	80 62       	ori	r24, 0x20	; 32
+ 1f4:	8b bf       	out	0x3b, r24	; 59
+	MCUCR = 0x0E;	//rising edge of water level, fire sensor respectively 
+ 1f6:	8e e0       	ldi	r24, 0x0E	; 14
+ 1f8:	85 bf       	out	0x35, r24	; 53
+					/*MCUCR bit 4-0: INT1,INT1,INT0,INT0
+					  00-> low level trigger
+					  01-> trigger on both edges
+					  10-> trigger on falling edge
+					  11-> trigger on rising edge*/
+	MCUCSR= 0x40;	//for INT2(only edge triggered) MCUCSR bit 6
+ 1fa:	80 e4       	ldi	r24, 0x40	; 64
+ 1fc:	84 bf       	out	0x34, r24	; 52
+					/*0-> falling edge trigger
+					  1-> rising edge trigger*/
+	sei();			//interrupt enable
+ 1fe:	78 94       	sei
+	
+    /* Replace with your application code */
+    while (1) 
+    {
+		unsigned char ldr_val=get_ldr();
+ 200:	0e 94 6e 00 	call	0xdc	; 0xdc <get_ldr>
+ 204:	e8 2e       	mov	r14, r24
+		unsigned char fire_val=get_fire();
+ 206:	0e 94 78 00 	call	0xf0	; 0xf0 <get_fire>
+ 20a:	f8 2e       	mov	r15, r24
+		unsigned char water_level_val=get_water_level();
+ 20c:	0e 94 81 00 	call	0x102	; 0x102 <get_water_level>
+ 210:	08 2f       	mov	r16, r24
+		unsigned char moisture_val=get_moisture();
+ 212:	0e 94 87 00 	call	0x10e	; 0x10e <get_moisture>
+ 216:	18 2f       	mov	r17, r24
+		unsigned char burglar_val=get_burglar();
+ 218:	0e 94 91 00 	call	0x122	; 0x122 <get_burglar>
+ 21c:	d8 2f       	mov	r29, r24
+		unsigned char garbage_val=get_garbage();
+ 21e:	0e 94 9a 00 	call	0x134	; 0x134 <get_garbage>
+ 222:	c8 2f       	mov	r28, r24
+		uart_string("AT+CIPSTART=\"TCP\",\"api.thingspeak.com\",80\r\n");
+ 224:	8c e9       	ldi	r24, 0x9C	; 156
+ 226:	90 e0       	ldi	r25, 0x00	; 0
+ 228:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+ 22c:	3f ef       	ldi	r19, 0xFF	; 255
+ 22e:	87 ea       	ldi	r24, 0xA7	; 167
+ 230:	91 e6       	ldi	r25, 0x61	; 97
+ 232:	31 50       	subi	r19, 0x01	; 1
+ 234:	80 40       	sbci	r24, 0x00	; 0
+ 236:	90 40       	sbci	r25, 0x00	; 0
+ 238:	e1 f7       	brne	.-8      	; 0x232 <main+0xec>
+ 23a:	00 c0       	rjmp	.+0      	; 0x23c <main+0xf6>
+ 23c:	00 00       	nop
 		_delay_ms(2000);
-		 PORTB = 0b00000000;
-  98:	18 ba       	out	0x18, r1	; 24
-  9a:	2f ef       	ldi	r18, 0xFF	; 255
-  9c:	37 ea       	ldi	r19, 0xA7	; 167
-  9e:	91 e6       	ldi	r25, 0x61	; 97
-  a0:	21 50       	subi	r18, 0x01	; 1
-  a2:	30 40       	sbci	r19, 0x00	; 0
-  a4:	90 40       	sbci	r25, 0x00	; 0
-  a6:	e1 f7       	brne	.-8      	; 0xa0 <main+0x24>
-  a8:	00 c0       	rjmp	.+0      	; 0xaa <main+0x2e>
-  aa:	00 00       	nop
-  ac:	eb cf       	rjmp	.-42     	; 0x84 <main+0x8>
+		uart_string("AT+CIPSEND=96\r\n");
+ 23e:	88 ec       	ldi	r24, 0xC8	; 200
+ 240:	90 e0       	ldi	r25, 0x00	; 0
+ 242:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+ 246:	2f ef       	ldi	r18, 0xFF	; 255
+ 248:	31 ee       	ldi	r19, 0xE1	; 225
+ 24a:	84 e0       	ldi	r24, 0x04	; 4
+ 24c:	21 50       	subi	r18, 0x01	; 1
+ 24e:	30 40       	sbci	r19, 0x00	; 0
+ 250:	80 40       	sbci	r24, 0x00	; 0
+ 252:	e1 f7       	brne	.-8      	; 0x24c <main+0x106>
+ 254:	00 c0       	rjmp	.+0      	; 0x256 <main+0x110>
+ 256:	00 00       	nop
+		_delay_ms(100);
+		//data send
+		uart_string("GET /update?api_key=0TGZ9LBUZMJOHBXT&field1=");
+ 258:	88 ed       	ldi	r24, 0xD8	; 216
+ 25a:	90 e0       	ldi	r25, 0x00	; 0
+ 25c:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+		uart_char(ldr_val);
+ 260:	8e 2d       	mov	r24, r14
+ 262:	0e 94 52 00 	call	0xa4	; 0xa4 <uart_char>
+		uart_string("&field2=");
+ 266:	8a e5       	ldi	r24, 0x5A	; 90
+ 268:	91 e0       	ldi	r25, 0x01	; 1
+ 26a:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+		uart_char(fire_val);
+ 26e:	8f 2d       	mov	r24, r15
+ 270:	0e 94 52 00 	call	0xa4	; 0xa4 <uart_char>
+		uart_string("&field3=");
+ 274:	87 e8       	ldi	r24, 0x87	; 135
+ 276:	91 e0       	ldi	r25, 0x01	; 1
+ 278:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+		uart_char(water_level_val);
+ 27c:	80 2f       	mov	r24, r16
+ 27e:	0e 94 52 00 	call	0xa4	; 0xa4 <uart_char>
+		uart_string("&field4=");
+ 282:	85 e0       	ldi	r24, 0x05	; 5
+ 284:	91 e0       	ldi	r25, 0x01	; 1
+ 286:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+		uart_char(moisture_val);
+ 28a:	81 2f       	mov	r24, r17
+ 28c:	0e 94 52 00 	call	0xa4	; 0xa4 <uart_char>
+		uart_string("&field5=");
+ 290:	84 eb       	ldi	r24, 0xB4	; 180
+ 292:	91 e0       	ldi	r25, 0x01	; 1
+ 294:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+		uart_char(burglar_val);
+ 298:	8d 2f       	mov	r24, r29
+ 29a:	0e 94 52 00 	call	0xa4	; 0xa4 <uart_char>
+		uart_string("&field6=");
+ 29e:	8e e0       	ldi	r24, 0x0E	; 14
+ 2a0:	91 e0       	ldi	r25, 0x01	; 1
+ 2a2:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+		uart_char(garbage_val);
+ 2a6:	8c 2f       	mov	r24, r28
+ 2a8:	0e 94 52 00 	call	0xa4	; 0xa4 <uart_char>
+		uart_string("\r\n");
+ 2ac:	89 e9       	ldi	r24, 0x99	; 153
+ 2ae:	90 e0       	ldi	r25, 0x00	; 0
+ 2b0:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+ 2b4:	9f ef       	ldi	r25, 0xFF	; 255
+ 2b6:	21 ee       	ldi	r18, 0xE1	; 225
+ 2b8:	34 e0       	ldi	r19, 0x04	; 4
+ 2ba:	91 50       	subi	r25, 0x01	; 1
+ 2bc:	20 40       	sbci	r18, 0x00	; 0
+ 2be:	30 40       	sbci	r19, 0x00	; 0
+ 2c0:	e1 f7       	brne	.-8      	; 0x2ba <main+0x174>
+ 2c2:	00 c0       	rjmp	.+0      	; 0x2c4 <main+0x17e>
+ 2c4:	00 00       	nop
+		_delay_ms(100);
+		uart_string("AT+CIPCLOSE\r\n");
+ 2c6:	88 e1       	ldi	r24, 0x18	; 24
+ 2c8:	91 e0       	ldi	r25, 0x01	; 1
+ 2ca:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+ 2ce:	8f ef       	ldi	r24, 0xFF	; 255
+ 2d0:	99 e5       	ldi	r25, 0x59	; 89
+ 2d2:	22 e6       	ldi	r18, 0x62	; 98
+ 2d4:	32 e0       	ldi	r19, 0x02	; 2
+ 2d6:	81 50       	subi	r24, 0x01	; 1
+ 2d8:	90 40       	sbci	r25, 0x00	; 0
+ 2da:	20 40       	sbci	r18, 0x00	; 0
+ 2dc:	30 40       	sbci	r19, 0x00	; 0
+ 2de:	d9 f7       	brne	.-10     	; 0x2d6 <main+0x190>
+ 2e0:	00 c0       	rjmp	.+0      	; 0x2e2 <main+0x19c>
+ 2e2:	00 00       	nop
+ 2e4:	8d cf       	rjmp	.-230    	; 0x200 <main+0xba>
 
-000000ae <_exit>:
-  ae:	f8 94       	cli
+000002e6 <__vector_1>:
+		_delay_ms(15000);
+    }
+}
+ISR(INT0_vect)			//fire routine(field 2,PINB6)
+{
+ 2e6:	1f 92       	push	r1
+ 2e8:	0f 92       	push	r0
+ 2ea:	0f b6       	in	r0, 0x3f	; 63
+ 2ec:	0f 92       	push	r0
+ 2ee:	11 24       	eor	r1, r1
+ 2f0:	2f 93       	push	r18
+ 2f2:	3f 93       	push	r19
+ 2f4:	4f 93       	push	r20
+ 2f6:	5f 93       	push	r21
+ 2f8:	6f 93       	push	r22
+ 2fa:	7f 93       	push	r23
+ 2fc:	8f 93       	push	r24
+ 2fe:	9f 93       	push	r25
+ 300:	af 93       	push	r26
+ 302:	bf 93       	push	r27
+ 304:	ef 93       	push	r30
+ 306:	ff 93       	push	r31
+	PORTA |= (1<<PINA7);	//buzzer on
+ 308:	df 9a       	sbi	0x1b, 7	; 27
+	
+	//IoT module
+	uart_string("\rAT+CIPCLOSE\r\n");
+ 30a:	87 e1       	ldi	r24, 0x17	; 23
+ 30c:	91 e0       	ldi	r25, 0x01	; 1
+ 30e:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+	PORTB |= 1<<PINB0;
+ 312:	c0 9a       	sbi	0x18, 0	; 24
+	uart_string("AT+CIPSTART=\"TCP\",\"api.thingspeak.com\",80\r\n");
+ 314:	8c e9       	ldi	r24, 0x9C	; 156
+ 316:	90 e0       	ldi	r25, 0x00	; 0
+ 318:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+ 31c:	2f ef       	ldi	r18, 0xFF	; 255
+ 31e:	37 ea       	ldi	r19, 0xA7	; 167
+ 320:	81 e6       	ldi	r24, 0x61	; 97
+ 322:	21 50       	subi	r18, 0x01	; 1
+ 324:	30 40       	sbci	r19, 0x00	; 0
+ 326:	80 40       	sbci	r24, 0x00	; 0
+ 328:	e1 f7       	brne	.-8      	; 0x322 <__vector_1+0x3c>
+ 32a:	00 c0       	rjmp	.+0      	; 0x32c <__vector_1+0x46>
+ 32c:	00 00       	nop
+	_delay_ms(2000);
+	uart_string("AT+CIPSEND=51\r\n");
+ 32e:	86 e2       	ldi	r24, 0x26	; 38
+ 330:	91 e0       	ldi	r25, 0x01	; 1
+ 332:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+ 336:	9f ef       	ldi	r25, 0xFF	; 255
+ 338:	21 ee       	ldi	r18, 0xE1	; 225
+ 33a:	34 e0       	ldi	r19, 0x04	; 4
+ 33c:	91 50       	subi	r25, 0x01	; 1
+ 33e:	20 40       	sbci	r18, 0x00	; 0
+ 340:	30 40       	sbci	r19, 0x00	; 0
+ 342:	e1 f7       	brne	.-8      	; 0x33c <__vector_1+0x56>
+ 344:	00 c0       	rjmp	.+0      	; 0x346 <__vector_1+0x60>
+ 346:	00 00       	nop
+	_delay_ms(100);
+	//data send
+	if((1<<PINC7) & PINC)
+ 348:	9f 9b       	sbis	0x13, 7	; 19
+ 34a:	0d c0       	rjmp	.+26     	; 0x366 <__vector_1+0x80>
+	{
+		uart_string("GET /update?api_key=0TGZ9LBUZMJOHBXT&field2=");
+ 34c:	86 e3       	ldi	r24, 0x36	; 54
+ 34e:	91 e0       	ldi	r25, 0x01	; 1
+ 350:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+		uart_char('1');			//test values send 1 as 1 or "1"
+ 354:	81 e3       	ldi	r24, 0x31	; 49
+ 356:	0e 94 52 00 	call	0xa4	; 0xa4 <uart_char>
+		uart_string("\r\n");
+ 35a:	89 e9       	ldi	r24, 0x99	; 153
+ 35c:	90 e0       	ldi	r25, 0x00	; 0
+ 35e:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+		PORTB &= ~(1<<PINB6);
+ 362:	c6 98       	cbi	0x18, 6	; 24
+ 364:	0c c0       	rjmp	.+24     	; 0x37e <__vector_1+0x98>
+	}
+	else
+	{
+		uart_string("GET /update?api_key=0TGZ9LBUZMJOHBXT&field2=");
+ 366:	86 e3       	ldi	r24, 0x36	; 54
+ 368:	91 e0       	ldi	r25, 0x01	; 1
+ 36a:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+		uart_char('0');			//test values
+ 36e:	80 e3       	ldi	r24, 0x30	; 48
+ 370:	0e 94 52 00 	call	0xa4	; 0xa4 <uart_char>
+		uart_string("\r\n");
+ 374:	89 e9       	ldi	r24, 0x99	; 153
+ 376:	90 e0       	ldi	r25, 0x00	; 0
+ 378:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+		PORTB |= (1<<PINB6);
+ 37c:	c6 9a       	sbi	0x18, 6	; 24
+ 37e:	8f ef       	ldi	r24, 0xFF	; 255
+ 380:	91 ee       	ldi	r25, 0xE1	; 225
+ 382:	24 e0       	ldi	r18, 0x04	; 4
+ 384:	81 50       	subi	r24, 0x01	; 1
+ 386:	90 40       	sbci	r25, 0x00	; 0
+ 388:	20 40       	sbci	r18, 0x00	; 0
+ 38a:	e1 f7       	brne	.-8      	; 0x384 <__vector_1+0x9e>
+ 38c:	00 c0       	rjmp	.+0      	; 0x38e <__vector_1+0xa8>
+ 38e:	00 00       	nop
+	}
+	_delay_ms(100);
+	uart_string("AT+CIPCLOSE\r\n");
+ 390:	88 e1       	ldi	r24, 0x18	; 24
+ 392:	91 e0       	ldi	r25, 0x01	; 1
+ 394:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+ 398:	3f ef       	ldi	r19, 0xFF	; 255
+ 39a:	89 e5       	ldi	r24, 0x59	; 89
+ 39c:	92 e6       	ldi	r25, 0x62	; 98
+ 39e:	22 e0       	ldi	r18, 0x02	; 2
+ 3a0:	31 50       	subi	r19, 0x01	; 1
+ 3a2:	80 40       	sbci	r24, 0x00	; 0
+ 3a4:	90 40       	sbci	r25, 0x00	; 0
+ 3a6:	20 40       	sbci	r18, 0x00	; 0
+ 3a8:	d9 f7       	brne	.-10     	; 0x3a0 <__vector_1+0xba>
+ 3aa:	00 c0       	rjmp	.+0      	; 0x3ac <__vector_1+0xc6>
+ 3ac:	00 00       	nop
+	_delay_ms(15000);
+	PORTB &= ~(1<<PINB0);
+ 3ae:	c0 98       	cbi	0x18, 0	; 24
+ 3b0:	3f ef       	ldi	r19, 0xFF	; 255
+ 3b2:	83 ed       	ldi	r24, 0xD3	; 211
+ 3b4:	90 e3       	ldi	r25, 0x30	; 48
+ 3b6:	31 50       	subi	r19, 0x01	; 1
+ 3b8:	80 40       	sbci	r24, 0x00	; 0
+ 3ba:	90 40       	sbci	r25, 0x00	; 0
+ 3bc:	e1 f7       	brne	.-8      	; 0x3b6 <__vector_1+0xd0>
+ 3be:	00 c0       	rjmp	.+0      	; 0x3c0 <__vector_1+0xda>
+ 3c0:	00 00       	nop
+	_delay_ms(1000);
+	//IOT module
+}
+ 3c2:	ff 91       	pop	r31
+ 3c4:	ef 91       	pop	r30
+ 3c6:	bf 91       	pop	r27
+ 3c8:	af 91       	pop	r26
+ 3ca:	9f 91       	pop	r25
+ 3cc:	8f 91       	pop	r24
+ 3ce:	7f 91       	pop	r23
+ 3d0:	6f 91       	pop	r22
+ 3d2:	5f 91       	pop	r21
+ 3d4:	4f 91       	pop	r20
+ 3d6:	3f 91       	pop	r19
+ 3d8:	2f 91       	pop	r18
+ 3da:	0f 90       	pop	r0
+ 3dc:	0f be       	out	0x3f, r0	; 63
+ 3de:	0f 90       	pop	r0
+ 3e0:	1f 90       	pop	r1
+ 3e2:	18 95       	reti
 
-000000b0 <__stop_program>:
-  b0:	ff cf       	rjmp	.-2      	; 0xb0 <__stop_program>
+000003e4 <__vector_2>:
+ISR(INT1_vect)			//water level routine(field 3,PINB4)
+{
+ 3e4:	1f 92       	push	r1
+ 3e6:	0f 92       	push	r0
+ 3e8:	0f b6       	in	r0, 0x3f	; 63
+ 3ea:	0f 92       	push	r0
+ 3ec:	11 24       	eor	r1, r1
+ 3ee:	2f 93       	push	r18
+ 3f0:	3f 93       	push	r19
+ 3f2:	4f 93       	push	r20
+ 3f4:	5f 93       	push	r21
+ 3f6:	6f 93       	push	r22
+ 3f8:	7f 93       	push	r23
+ 3fa:	8f 93       	push	r24
+ 3fc:	9f 93       	push	r25
+ 3fe:	af 93       	push	r26
+ 400:	bf 93       	push	r27
+ 402:	ef 93       	push	r30
+ 404:	ff 93       	push	r31
+	//IoT module
+	uart_string("\rAT+CIPCLOSE\r\n");
+ 406:	87 e1       	ldi	r24, 0x17	; 23
+ 408:	91 e0       	ldi	r25, 0x01	; 1
+ 40a:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+	PORTB |= 1<<PINB0;
+ 40e:	c0 9a       	sbi	0x18, 0	; 24
+	uart_string("AT+CIPSTART=\"TCP\",\"api.thingspeak.com\",80\r\n");
+ 410:	8c e9       	ldi	r24, 0x9C	; 156
+ 412:	90 e0       	ldi	r25, 0x00	; 0
+ 414:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+ 418:	2f ef       	ldi	r18, 0xFF	; 255
+ 41a:	37 ea       	ldi	r19, 0xA7	; 167
+ 41c:	81 e6       	ldi	r24, 0x61	; 97
+ 41e:	21 50       	subi	r18, 0x01	; 1
+ 420:	30 40       	sbci	r19, 0x00	; 0
+ 422:	80 40       	sbci	r24, 0x00	; 0
+ 424:	e1 f7       	brne	.-8      	; 0x41e <__LOCK_REGION_LENGTH__+0x1e>
+ 426:	00 c0       	rjmp	.+0      	; 0x428 <__LOCK_REGION_LENGTH__+0x28>
+ 428:	00 00       	nop
+	_delay_ms(2000);
+	uart_string("AT+CIPSEND=51\r\n");
+ 42a:	86 e2       	ldi	r24, 0x26	; 38
+ 42c:	91 e0       	ldi	r25, 0x01	; 1
+ 42e:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+ 432:	9f ef       	ldi	r25, 0xFF	; 255
+ 434:	21 ee       	ldi	r18, 0xE1	; 225
+ 436:	34 e0       	ldi	r19, 0x04	; 4
+ 438:	91 50       	subi	r25, 0x01	; 1
+ 43a:	20 40       	sbci	r18, 0x00	; 0
+ 43c:	30 40       	sbci	r19, 0x00	; 0
+ 43e:	e1 f7       	brne	.-8      	; 0x438 <__LOCK_REGION_LENGTH__+0x38>
+ 440:	00 c0       	rjmp	.+0      	; 0x442 <__LOCK_REGION_LENGTH__+0x42>
+ 442:	00 00       	nop
+	_delay_ms(100);
+	//data send
+	if((1<<PINC7) & PINC)
+ 444:	9f 9b       	sbis	0x13, 7	; 19
+ 446:	0d c0       	rjmp	.+26     	; 0x462 <__stack+0x3>
+	{
+		uart_string("GET /update?api_key=0TGZ9LBUZMJOHBXT&field3=");
+ 448:	83 e6       	ldi	r24, 0x63	; 99
+ 44a:	91 e0       	ldi	r25, 0x01	; 1
+ 44c:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+		uart_char('1');			//test values send 1 as 1 or "1"
+ 450:	81 e3       	ldi	r24, 0x31	; 49
+ 452:	0e 94 52 00 	call	0xa4	; 0xa4 <uart_char>
+		uart_string("\r\n");
+ 456:	89 e9       	ldi	r24, 0x99	; 153
+ 458:	90 e0       	ldi	r25, 0x00	; 0
+ 45a:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+		PORTB &= ~(1<<PINB4);
+ 45e:	c4 98       	cbi	0x18, 4	; 24
+ 460:	0c c0       	rjmp	.+24     	; 0x47a <__stack+0x1b>
+	}
+	else
+	{
+		uart_string("GET /update?api_key=0TGZ9LBUZMJOHBXT&field3=");
+ 462:	83 e6       	ldi	r24, 0x63	; 99
+ 464:	91 e0       	ldi	r25, 0x01	; 1
+ 466:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+		uart_char('0');			//test values
+ 46a:	80 e3       	ldi	r24, 0x30	; 48
+ 46c:	0e 94 52 00 	call	0xa4	; 0xa4 <uart_char>
+		uart_string("\r\n");
+ 470:	89 e9       	ldi	r24, 0x99	; 153
+ 472:	90 e0       	ldi	r25, 0x00	; 0
+ 474:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+		PORTB |= (1<<PINB4);
+ 478:	c4 9a       	sbi	0x18, 4	; 24
+ 47a:	8f ef       	ldi	r24, 0xFF	; 255
+ 47c:	91 ee       	ldi	r25, 0xE1	; 225
+ 47e:	24 e0       	ldi	r18, 0x04	; 4
+ 480:	81 50       	subi	r24, 0x01	; 1
+ 482:	90 40       	sbci	r25, 0x00	; 0
+ 484:	20 40       	sbci	r18, 0x00	; 0
+ 486:	e1 f7       	brne	.-8      	; 0x480 <__stack+0x21>
+ 488:	00 c0       	rjmp	.+0      	; 0x48a <__stack+0x2b>
+ 48a:	00 00       	nop
+	}
+	_delay_ms(100);
+	uart_string("AT+CIPCLOSE\r\n");
+ 48c:	88 e1       	ldi	r24, 0x18	; 24
+ 48e:	91 e0       	ldi	r25, 0x01	; 1
+ 490:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+ 494:	3f ef       	ldi	r19, 0xFF	; 255
+ 496:	89 e5       	ldi	r24, 0x59	; 89
+ 498:	92 e6       	ldi	r25, 0x62	; 98
+ 49a:	22 e0       	ldi	r18, 0x02	; 2
+ 49c:	31 50       	subi	r19, 0x01	; 1
+ 49e:	80 40       	sbci	r24, 0x00	; 0
+ 4a0:	90 40       	sbci	r25, 0x00	; 0
+ 4a2:	20 40       	sbci	r18, 0x00	; 0
+ 4a4:	d9 f7       	brne	.-10     	; 0x49c <__stack+0x3d>
+ 4a6:	00 c0       	rjmp	.+0      	; 0x4a8 <__stack+0x49>
+ 4a8:	00 00       	nop
+	_delay_ms(15000);
+	PORTB &= ~(1<<PINB0);
+ 4aa:	c0 98       	cbi	0x18, 0	; 24
+ 4ac:	3f ef       	ldi	r19, 0xFF	; 255
+ 4ae:	83 ed       	ldi	r24, 0xD3	; 211
+ 4b0:	90 e3       	ldi	r25, 0x30	; 48
+ 4b2:	31 50       	subi	r19, 0x01	; 1
+ 4b4:	80 40       	sbci	r24, 0x00	; 0
+ 4b6:	90 40       	sbci	r25, 0x00	; 0
+ 4b8:	e1 f7       	brne	.-8      	; 0x4b2 <__stack+0x53>
+ 4ba:	00 c0       	rjmp	.+0      	; 0x4bc <__stack+0x5d>
+ 4bc:	00 00       	nop
+	_delay_ms(1000);
+	//IOT module
+}
+ 4be:	ff 91       	pop	r31
+ 4c0:	ef 91       	pop	r30
+ 4c2:	bf 91       	pop	r27
+ 4c4:	af 91       	pop	r26
+ 4c6:	9f 91       	pop	r25
+ 4c8:	8f 91       	pop	r24
+ 4ca:	7f 91       	pop	r23
+ 4cc:	6f 91       	pop	r22
+ 4ce:	5f 91       	pop	r21
+ 4d0:	4f 91       	pop	r20
+ 4d2:	3f 91       	pop	r19
+ 4d4:	2f 91       	pop	r18
+ 4d6:	0f 90       	pop	r0
+ 4d8:	0f be       	out	0x3f, r0	; 63
+ 4da:	0f 90       	pop	r0
+ 4dc:	1f 90       	pop	r1
+ 4de:	18 95       	reti
+
+000004e0 <__vector_18>:
+ISR(INT2_vect)			//house entry routine(field 5,PINB3)
+{
+ 4e0:	1f 92       	push	r1
+ 4e2:	0f 92       	push	r0
+ 4e4:	0f b6       	in	r0, 0x3f	; 63
+ 4e6:	0f 92       	push	r0
+ 4e8:	11 24       	eor	r1, r1
+ 4ea:	2f 93       	push	r18
+ 4ec:	3f 93       	push	r19
+ 4ee:	4f 93       	push	r20
+ 4f0:	5f 93       	push	r21
+ 4f2:	6f 93       	push	r22
+ 4f4:	7f 93       	push	r23
+ 4f6:	8f 93       	push	r24
+ 4f8:	9f 93       	push	r25
+ 4fa:	af 93       	push	r26
+ 4fc:	bf 93       	push	r27
+ 4fe:	ef 93       	push	r30
+ 500:	ff 93       	push	r31
+	//IOT module
+	uart_string("\rAT+CIPCLOSE\r\n");
+ 502:	87 e1       	ldi	r24, 0x17	; 23
+ 504:	91 e0       	ldi	r25, 0x01	; 1
+ 506:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+	PORTB |= 1<<PINB0;
+ 50a:	c0 9a       	sbi	0x18, 0	; 24
+	uart_string("AT+CIPSTART=\"TCP\",\"api.thingspeak.com\",80\r\n");
+ 50c:	8c e9       	ldi	r24, 0x9C	; 156
+ 50e:	90 e0       	ldi	r25, 0x00	; 0
+ 510:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+ 514:	2f ef       	ldi	r18, 0xFF	; 255
+ 516:	37 ea       	ldi	r19, 0xA7	; 167
+ 518:	81 e6       	ldi	r24, 0x61	; 97
+ 51a:	21 50       	subi	r18, 0x01	; 1
+ 51c:	30 40       	sbci	r19, 0x00	; 0
+ 51e:	80 40       	sbci	r24, 0x00	; 0
+ 520:	e1 f7       	brne	.-8      	; 0x51a <__vector_18+0x3a>
+ 522:	00 c0       	rjmp	.+0      	; 0x524 <__vector_18+0x44>
+ 524:	00 00       	nop
+	_delay_ms(2000);
+	uart_string("AT+CIPSEND=51\r\n");
+ 526:	86 e2       	ldi	r24, 0x26	; 38
+ 528:	91 e0       	ldi	r25, 0x01	; 1
+ 52a:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+ 52e:	9f ef       	ldi	r25, 0xFF	; 255
+ 530:	21 ee       	ldi	r18, 0xE1	; 225
+ 532:	34 e0       	ldi	r19, 0x04	; 4
+ 534:	91 50       	subi	r25, 0x01	; 1
+ 536:	20 40       	sbci	r18, 0x00	; 0
+ 538:	30 40       	sbci	r19, 0x00	; 0
+ 53a:	e1 f7       	brne	.-8      	; 0x534 <__vector_18+0x54>
+ 53c:	00 c0       	rjmp	.+0      	; 0x53e <__vector_18+0x5e>
+ 53e:	00 00       	nop
+	_delay_ms(100);
+	//data send
+	if((1<<PINC7) & PINC)
+ 540:	9f 9b       	sbis	0x13, 7	; 19
+ 542:	0d c0       	rjmp	.+26     	; 0x55e <__vector_18+0x7e>
+	{
+		uart_string("GET /update?api_key=0TGZ9LBUZMJOHBXT&field5=");
+ 544:	80 e9       	ldi	r24, 0x90	; 144
+ 546:	91 e0       	ldi	r25, 0x01	; 1
+ 548:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+		uart_char('1');			//test values send 1 as 1 or "1"
+ 54c:	81 e3       	ldi	r24, 0x31	; 49
+ 54e:	0e 94 52 00 	call	0xa4	; 0xa4 <uart_char>
+		uart_string("\r\n");
+ 552:	89 e9       	ldi	r24, 0x99	; 153
+ 554:	90 e0       	ldi	r25, 0x00	; 0
+ 556:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+		PORTB &= ~(1<<PINB3);
+ 55a:	c3 98       	cbi	0x18, 3	; 24
+ 55c:	0c c0       	rjmp	.+24     	; 0x576 <__vector_18+0x96>
+	}
+	else
+	{
+		uart_string("GET /update?api_key=0TGZ9LBUZMJOHBXT&field5=");
+ 55e:	80 e9       	ldi	r24, 0x90	; 144
+ 560:	91 e0       	ldi	r25, 0x01	; 1
+ 562:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+		uart_char('0');			//test values
+ 566:	80 e3       	ldi	r24, 0x30	; 48
+ 568:	0e 94 52 00 	call	0xa4	; 0xa4 <uart_char>
+		uart_string("\r\n");
+ 56c:	89 e9       	ldi	r24, 0x99	; 153
+ 56e:	90 e0       	ldi	r25, 0x00	; 0
+ 570:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+		PORTB |= (1<<PINB3);
+ 574:	c3 9a       	sbi	0x18, 3	; 24
+ 576:	8f ef       	ldi	r24, 0xFF	; 255
+ 578:	91 ee       	ldi	r25, 0xE1	; 225
+ 57a:	24 e0       	ldi	r18, 0x04	; 4
+ 57c:	81 50       	subi	r24, 0x01	; 1
+ 57e:	90 40       	sbci	r25, 0x00	; 0
+ 580:	20 40       	sbci	r18, 0x00	; 0
+ 582:	e1 f7       	brne	.-8      	; 0x57c <__vector_18+0x9c>
+ 584:	00 c0       	rjmp	.+0      	; 0x586 <__vector_18+0xa6>
+ 586:	00 00       	nop
+	}
+	_delay_ms(100);
+	uart_string("AT+CIPCLOSE\r\n");
+ 588:	88 e1       	ldi	r24, 0x18	; 24
+ 58a:	91 e0       	ldi	r25, 0x01	; 1
+ 58c:	0e 94 56 00 	call	0xac	; 0xac <uart_string>
+ 590:	3f ef       	ldi	r19, 0xFF	; 255
+ 592:	89 e5       	ldi	r24, 0x59	; 89
+ 594:	92 e6       	ldi	r25, 0x62	; 98
+ 596:	22 e0       	ldi	r18, 0x02	; 2
+ 598:	31 50       	subi	r19, 0x01	; 1
+ 59a:	80 40       	sbci	r24, 0x00	; 0
+ 59c:	90 40       	sbci	r25, 0x00	; 0
+ 59e:	20 40       	sbci	r18, 0x00	; 0
+ 5a0:	d9 f7       	brne	.-10     	; 0x598 <__vector_18+0xb8>
+ 5a2:	00 c0       	rjmp	.+0      	; 0x5a4 <__vector_18+0xc4>
+ 5a4:	00 00       	nop
+	_delay_ms(15000);
+	PORTB &= ~(1<<PINB0);
+ 5a6:	c0 98       	cbi	0x18, 0	; 24
+ 5a8:	3f ef       	ldi	r19, 0xFF	; 255
+ 5aa:	83 ed       	ldi	r24, 0xD3	; 211
+ 5ac:	90 e3       	ldi	r25, 0x30	; 48
+ 5ae:	31 50       	subi	r19, 0x01	; 1
+ 5b0:	80 40       	sbci	r24, 0x00	; 0
+ 5b2:	90 40       	sbci	r25, 0x00	; 0
+ 5b4:	e1 f7       	brne	.-8      	; 0x5ae <__vector_18+0xce>
+ 5b6:	00 c0       	rjmp	.+0      	; 0x5b8 <__vector_18+0xd8>
+ 5b8:	00 00       	nop
+	_delay_ms(1000);
+	//IOT module
+ 5ba:	ff 91       	pop	r31
+ 5bc:	ef 91       	pop	r30
+ 5be:	bf 91       	pop	r27
+ 5c0:	af 91       	pop	r26
+ 5c2:	9f 91       	pop	r25
+ 5c4:	8f 91       	pop	r24
+ 5c6:	7f 91       	pop	r23
+ 5c8:	6f 91       	pop	r22
+ 5ca:	5f 91       	pop	r21
+ 5cc:	4f 91       	pop	r20
+ 5ce:	3f 91       	pop	r19
+ 5d0:	2f 91       	pop	r18
+ 5d2:	0f 90       	pop	r0
+ 5d4:	0f be       	out	0x3f, r0	; 63
+ 5d6:	0f 90       	pop	r0
+ 5d8:	1f 90       	pop	r1
+ 5da:	18 95       	reti
+
+000005dc <_exit>:
+ 5dc:	f8 94       	cli
+
+000005de <__stop_program>:
+ 5de:	ff cf       	rjmp	.-2      	; 0x5de <__stop_program>
