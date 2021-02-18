@@ -238,7 +238,7 @@ END GROUP
 .rela.plt
  *(.rela.plt)
 
-.text           0x00000000      0x88e
+.text           0x00000000      0x892
  *(.vectors)
  .vectors       0x00000000       0x54 C:/Program Files (x86)/Atmel/Studio/7.0/Packs/atmel/ATmega_DFP/1.2.209/gcc/dev/atmega16/avr5/crtatmega16.o
                 0x00000000                __vector_default
@@ -335,22 +335,22 @@ END GROUP
  .text.moisture_check
                 0x00000240       0xb2 main.o
                 0x00000240                moisture_check
- .text.main     0x000002f2      0x27a main.o
+ .text.main     0x000002f2      0x27e main.o
                 0x000002f2                main
  .text.__vector_1
-                0x0000056c      0x114 main.o
-                0x0000056c                __vector_1
+                0x00000570      0x114 main.o
+                0x00000570                __vector_1
  .text.__vector_2
-                0x00000680      0x114 main.o
-                0x00000680                __vector_2
+                0x00000684      0x114 main.o
+                0x00000684                __vector_2
  .text.__vector_18
-                0x00000794       0xf6 main.o
-                0x00000794                __vector_18
-                0x0000088a                . = ALIGN (0x2)
+                0x00000798       0xf6 main.o
+                0x00000798                __vector_18
+                0x0000088e                . = ALIGN (0x2)
  *(.fini9)
- .fini9         0x0000088a        0x0 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_exit.o)
-                0x0000088a                _exit
-                0x0000088a                exit
+ .fini9         0x0000088e        0x0 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_exit.o)
+                0x0000088e                _exit
+                0x0000088e                exit
  *(.fini9)
  *(.fini8)
  *(.fini8)
@@ -369,11 +369,11 @@ END GROUP
  *(.fini1)
  *(.fini1)
  *(.fini0)
- .fini0         0x0000088a        0x4 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_exit.o)
+ .fini0         0x0000088e        0x4 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_exit.o)
  *(.fini0)
-                0x0000088e                _etext = .
+                0x00000892                _etext = .
 
-.data           0x00800060      0x198 load address 0x0000088e
+.data           0x00800060      0x198 load address 0x00000892
                 0x00800060                PROVIDE (__data_start, .)
  *(.data)
  *(.data*)
@@ -395,8 +395,8 @@ END GROUP
  *(.bss*)
  *(COMMON)
                 0x008001f8                PROVIDE (__bss_end, .)
-                0x0000088e                __data_load_start = LOADADDR (.data)
-                0x00000a26                __data_load_end = (__data_load_start + SIZEOF (.data))
+                0x00000892                __data_load_start = LOADADDR (.data)
+                0x00000a2a                __data_load_end = (__data_load_start + SIZEOF (.data))
 
 .noinit         0x008001f8        0x0
                 [!provide]                PROVIDE (__noinit_start, .)
@@ -485,20 +485,20 @@ END GROUP
  .debug_abbrev  0x00000000      0x4e7 C:/Program Files (x86)/Atmel/Studio/7.0/Packs/atmel/ATmega_DFP/1.2.209/gcc/dev/atmega16/avr5/crtatmega16.o
  .debug_abbrev  0x000004e7      0x29b main.o
 
-.debug_line     0x00000000      0x95e
+.debug_line     0x00000000      0x965
  *(.debug_line .debug_line.* .debug_line_end)
  .debug_line    0x00000000      0x115 C:/Program Files (x86)/Atmel/Studio/7.0/Packs/atmel/ATmega_DFP/1.2.209/gcc/dev/atmega16/avr5/crtatmega16.o
- .debug_line    0x00000115      0x849 main.o
+ .debug_line    0x00000115      0x850 main.o
 
 .debug_frame    0x00000000      0x1f4
  *(.debug_frame)
  .debug_frame   0x00000000      0x1f4 main.o
 
-.debug_str      0x00000000      0x3e0
+.debug_str      0x00000000      0x3e9
  *(.debug_str)
  .debug_str     0x00000000      0x1af C:/Program Files (x86)/Atmel/Studio/7.0/Packs/atmel/ATmega_DFP/1.2.209/gcc/dev/atmega16/avr5/crtatmega16.o
- .debug_str     0x000001af      0x231 main.o
-                                0x26a (size before relaxing)
+ .debug_str     0x000001af      0x23a main.o
+                                0x273 (size before relaxing)
 
 .debug_loc      0x00000000     0x1423
  *(.debug_loc)

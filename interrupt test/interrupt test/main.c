@@ -136,7 +136,7 @@ int main(void)
 	//interrupt setup
 	//PORTB = 0b11111111;
 	_delay_ms(1000);
-	//PORTB = 0b00000100;		//pull up on B2 switched on
+	PORTB = 0b00000100;		//pull up on B2 switched on
 	GICR |= (1<<INT0);
 	GICR |= (1<<INT1);
 	GICR |= (1<<INT2);

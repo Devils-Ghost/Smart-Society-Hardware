@@ -38,6 +38,9 @@ unsigned char get_fire() //pind2 pinb6 field2
 		PORTB &= ~(1<<PINB6);
 		PORTB &= ~(1<<PINB0);
 	}	//check if interrupt values back to normal
+	else {
+		PORTB |= (1<<PINB6);
+	}
 	return ret_val;
 }
 unsigned char get_water_level() //pind3 pinb4 field3
@@ -49,7 +52,10 @@ unsigned char get_water_level() //pind3 pinb4 field3
 		ret_val='0';
 		PORTB &= ~(1<<PINB4);
 		PORTB &= ~(1<<PINB0);
-	}	//check if interrupt values back to normal PIN D3
+	}	
+	else {
+		PORTB |= (1<<PINB4);
+	}
 	return ret_val;
 }
 unsigned char get_moisture() //pinc5 pinb1 field4
@@ -78,7 +84,9 @@ unsigned char get_burglar() //pinb2 pinb3 field5
 		ret_val='1';
 		PORTB &= ~(1<<PINB3);
 		PORTB &= ~(1<<PINB0);
-	}	//check if interrupt values back to normal B2
+	}else {
+		PORTB |= (1<<PINB3);
+	}	
 	return ret_val;
 }
 unsigned char get_garbage() //pinc7 binb5 field6
@@ -114,7 +122,7 @@ int main(void)
 	PORTD =0b11111111;		//input pullup enable
 	
 	//ESP setup
-	PORTB=0b11111111;
+	//PORTB=0b11111111;
 	uart_init();
 	adc_init();
 	uart_string("AT+RST\r\n");
@@ -124,7 +132,7 @@ int main(void)
 	_delay_ms(100);
 	uart_string("AT+CWJAP=\"DDT\",\"Rand no@20\"\r\n");
 	_delay_ms(5000);
-	PORTB=0b00000100;
+	//PORTB=0b00000100;
 	_delay_ms(2000);
 	
 	//interrupt setup
@@ -154,6 +162,7 @@ int main(void)
 		unsigned char moisture_val=get_moisture();
 		unsigned char burglar_val=get_burglar();
 		unsigned char garbage_val=get_garbage();
+		PORTB |= 1<<PINB0;
 		uart_string("AT+CIPSTART=\"TCP\",\"api.thingspeak.com\",80\r\n");
 		_delay_ms(2000);
 		uart_string("AT+CIPSEND=96\r\n");
@@ -175,9 +184,10 @@ int main(void)
 		_delay_ms(100);
 		uart_string("AT+CIPCLOSE\r\n");
 		_delay_ms(15000);
+		PORTB &= ~(1<<PINB0);
     }
 }
-ISR(INT0_vect)			//fire routine(field 2,PINB6)
+/*ISR(INT0_vect)			//fire routine(field 2,PINB6)
 {
 	PORTA |= (1<<PINA7);	//buzzer on
 	
@@ -240,13 +250,40 @@ ISR(INT1_vect)			//water level routine(field 3,PINB4)
 	PORTB &= ~(1<<PINB0);
 	_delay_ms(1000);
 	//IOT module
-}
+}*/
 ISR(INT2_vect)			//house entry routine(field 5,PINB3)
 {
 	//IOT module
 	uart_string("\rAT+CIPCLOSE\r\n");
+	unsigned char ldr_val=get_ldr();
+	unsigned char fire_val=get_fire();
+	unsigned char water_level_val=get_water_level();
+	unsigned char moisture_val=get_moisture();
+	unsigned char burglar_val= '0';
+	unsigned char garbage_val=get_garbage();
 	PORTB |= 1<<PINB0;
+	PORTB |= (1<<PINB3);
 	uart_string("AT+CIPSTART=\"TCP\",\"api.thingspeak.com\",80\r\n");
+	_delay_ms(2000);
+	uart_string("AT+CIPSEND=96\r\n");
+	_delay_ms(100);
+	//data send
+	uart_string("GET /update?api_key=0TGZ9LBUZMJOHBXT&field1=");
+	uart_char(ldr_val);
+	uart_string("&field2=");
+	uart_char(fire_val);
+	uart_string("&field3=");
+	uart_char(water_level_val);
+	uart_string("&field4=");
+	uart_char(moisture_val);
+	uart_string("&field5=");
+	uart_char(burglar_val);
+	uart_string("&field6=");
+	uart_char(garbage_val);
+	uart_string("\r\n");
+	_delay_ms(100);
+	uart_string("AT+CIPCLOSE\r\n");
+	/*uart_string("AT+CIPSTART=\"TCP\",\"api.thingspeak.com\",80\r\n");
 	_delay_ms(2000);
 	uart_string("AT+CIPSEND=51\r\n");
 	_delay_ms(100);
@@ -267,7 +304,7 @@ ISR(INT2_vect)			//house entry routine(field 5,PINB3)
 	}
 	_delay_ms(100);
 	uart_string("AT+CIPCLOSE\r\n");
-	_delay_ms(15000);
+	_delay_ms(15000);*/
 	PORTB &= ~(1<<PINB0);
 	_delay_ms(1000);
 	//IOT module
